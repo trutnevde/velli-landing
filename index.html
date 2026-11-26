@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velli · Make room for what matters</title>
+<meta name="description" content="Turn a big goal into a practical weekly plan. Velli's AI breaks the goal into tasks and habits, and every one you finish earns points for rewards you set yourself.">
+<meta name="theme-color" content="#F5F6F8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Velli · Make room for what matters">
+<meta property="og:description" content="An AI planner that turns a big goal into a weekly plan and gives you points for each task you finish.">
+<meta property="og:url" content="https://trutnevde.github.io/velli-landing/">
+<meta property="og:image" content="https://trutnevde.github.io/velli-landing/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header class="header" id="header">
+  <div class="wrap header__row">
+    <a class="logo" href="#top" aria-label="Velli, back to top">
+      <span class="logo__mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12.5l4 4L18 8.5"/></svg></span>
+      <span class="logo__name">Velli</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#rewards">Rewards</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn--primary btn--sm header__cta" href="#pricing" data-cta="header">Get Velli</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero blk" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <svg class="doodle doodle--spark hero__spark" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 44l14-7M20 16l10 15M42 6l-2 18"/></svg>
+      <h1 id="hero-title">Make room for what matters</h1>
+      <p class="hero__lead">Turn a big goal into a practical weekly plan. Every task you finish earns points toward a reward you set yourself.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--lg" href="#pricing" data-cta="hero">See plans and prices <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="play-link" href="#how"><span class="play-link__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></span>See how it works</a>
+      </div>
+    </div>
+
+    <div class="hero__visual" aria-hidden="true">
+      <span class="shape shape--a"></span>
+      <span class="shape shape--b"></span>
+      <div class="hero__stage">
+        <figure class="appcard appcard--main">
+          <video class="appcard__video screen__video" autoplay muted loop playsinline preload="auto" poster="assets/media/hero.webp" disablepictureinpicture>
+            <source src="assets/media/hero.mp4" type="video/mp4">
+          </video>
+        </figure>
+      </div>
+      <figure class="appcard appcard--tile"><img src="assets/media/reward-game.webp" alt="" width="340" height="432" decoding="async"></figure>
+      <svg class="doodle doodle--loop hero__loop" viewBox="0 0 120 120"><path d="M8 96c18-6 30-22 26-38-3-12-18-12-18 0 0 16 26 22 44 8 16-12 18-34 10-50 10 8 22 10 34 6"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLEM ============ -->
+<section class="section section--dark blk" id="why" aria-labelledby="why-title">
+  <div class="wrap problem">
+    <div class="problem__head" data-reveal>
+      <h2 class="h2" id="why-title">Big goals are hard to keep up with</h2>
+      <svg class="doodle doodle--swoosh" viewBox="0 0 220 24" aria-hidden="true"><path d="M4 16C70 4 150 4 216 12"/></svg>
+      <p class="lead">People make a plan, keep it up for a week or two, and then work and family take the time back.</p>
+    </div>
+    <div class="stats" data-reveal>
+      <div class="stat">
+        <span class="stat__num">~97%</span>
+        <p class="stat__text">of people who install a new app stop opening it within 30 days.<sup><a href="#src-1" aria-label="Source 1">1</a></sup></p>
+      </div>
+      <div class="stat">
+        <span class="stat__num">59–66</span>
+        <p class="stat__text">days is the median time it takes a new habit to become automatic.<sup><a href="#src-2" aria-label="Source 2">2</a></sup></p>
+      </div>
+      <div class="stat">
+        <span class="stat__num">138</span>
+        <p class="stat__text">studies in one review show that tracking progress helps people reach their goals.<sup><a href="#src-3" aria-label="Source 3">3</a></sup></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="section blk" id="how" aria-labelledby="how-title">
+  <div class="wrap how">
+    <div class="how__side" data-reveal>
+      <h2 class="h2" id="how-title">One conversation plans your week</h2>
+      <p class="lead">Tell Velli what you want to achieve. Its AI asks a few questions and plans the first week around your goal.</p>
+      <ol class="tabs" data-tabs role="tablist" aria-label="Three steps">
+        <li role="presentation"><button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab data-src="assets/media/full-step-goal.mp4" data-poster="assets/media/full-step-goal.webp" data-label="Recording: picking “Run 10 km” and getting a target of 10 km in 3 months"><span class="tab__num">1</span><span class="tab__body"><b>Set your goal</b><span class="tab__text">Type it or say it. The AI turns the wish into a target with a number and a deadline.</span></span></button></li>
+        <li role="presentation"><button class="tab" type="button" role="tab" aria-selected="false" data-tab data-src="assets/media/full-step-plan.mp4" data-poster="assets/media/full-step-plan.webp" data-label="Recording: the plan for the first week with tasks by day and two habits"><span class="tab__num">2</span><span class="tab__body"><b>Get a plan</b><span class="tab__text">The first week is laid out day by day, with a couple of small habits.</span></span></button></li>
+        <li role="presentation"><button class="tab" type="button" role="tab" aria-selected="false" data-tab data-src="assets/media/full-step-points.mp4" data-poster="assets/media/full-step-points.webp" data-label="Recording: the first checked task gives 10 points toward a reward, then a reward is taken in the shop"><span class="tab__num">3</span><span class="tab__body"><b>Earn points</b><span class="tab__text">Every task you check adds points toward a reward you picked.</span></span></button></li>
+      </ol>
+      <p class="how__desc" aria-live="polite">Type it or say it. The AI turns the wish into a target with a number and a deadline.</p>
+    </div>
+    <div class="how__media" data-reveal-self>
+      <div class="phoneshot"><video class="phoneshot__video" muted playsinline preload="none" poster="assets/media/full-step-goal.webp" data-src="assets/media/full-step-goal.mp4" data-tab-video aria-label="Recording: picking “Run 10 km” and getting a target of 10 km in 3 months" disablepictureinpicture></video></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLANNER ============ -->
+<section class="section blk" id="planner" aria-labelledby="planner-title">
+  <div class="wrap">
+    <div class="panel">
+      <svg class="doodle doodle--spark panel__spark" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 44l14-7M20 16l10 15M42 6l-2 18"/></svg>
+      <div class="panel__copy" data-reveal>
+        <h2 class="h2" id="planner-title">Plan, track, be rewarded</h2>
+        <p class="lead">Goals, tasks, habits and your own reward shop live in one app. Points are counted by fixed rules in the code, and the AI can’t change them.</p>
+        <ol class="rules">
+          <li><span aria-hidden="true">1</span>Tasks in a neglected area of life earn up to 1.5 times the points.</li>
+          <li><span aria-hidden="true">2</span>A task you keep putting off earns 1.5 times the points.</li>
+          <li><span aria-hidden="true">3</span>A goal’s percentage moves only when a whole stage is done.</li>
+        </ol>
+        <a class="btn btn--dark" href="#rewards">See the reward shop <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="trio" data-reveal-self aria-label="Screens from the app">
+        <figure class="trio__phone trio__phone--l"><img src="assets/media/full-balance.webp" alt="Velli Progress screen: life balance at 60 percent evenness and point multipliers by area, Creativity ×1.5 neglected" width="480" height="1038" loading="lazy" decoding="async"></figure>
+        <figure class="trio__phone trio__phone--r"><img src="assets/media/full-stages.webp" alt="Velli goal screen: Pass the demo day, stage 2 of 3, 60 percent, with stages and goal tasks" width="480" height="1038" loading="lazy" decoding="async"></figure>
+        <figure class="trio__phone trio__phone--c"><video class="shot__media" muted loop playsinline preload="none" poster="assets/media/full-dreaded.webp" data-src="assets/media/full-dreaded.mp4" aria-label="Recording: adding the task File my taxes, choosing Important +20 and turning on Dreaded task, the reward becomes +30 points" disablepictureinpicture></video></figure>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ REWARDS ============ -->
+<section class="section blk" id="rewards" aria-labelledby="rewards-title">
+  <div class="wrap rewards">
+    <div class="rewards__copy" data-reveal>
+      <h2 class="h2" id="rewards-title">Turn points into rewards</h2>
+      <p class="lead">You fill the reward shop yourself and set the name, the price in points and how often it can be taken. When you have enough points, you take the reward.</p>
+      <a class="btn btn--dark" href="#pricing" data-cta="rewards">See plans and prices <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="tiles" data-reveal aria-label="Rewards from the demo shop">
+      <figure class="tile tile--l"><img src="assets/media/reward-game.webp" alt="Reward in the app: an hour of your favorite game, 100 points, up to 2 hours a day" width="340" height="432" loading="lazy" decoding="async"></figure>
+      <figure class="tile tile--c"><img src="assets/media/reward-own.webp" alt="Empty tile in the app: your own reward, set the name, price and how often" width="340" height="405" loading="lazy" decoding="async"></figure>
+      <figure class="tile tile--r"><img src="assets/media/reward-pizza.webp" alt="Reward in the app: pizza on Friday, 250 points, once a week" width="340" height="405" loading="lazy" decoding="async"></figure>
+      <svg class="doodle doodle--spark tiles__spark" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 44l14-7M20 16l10 15M42 6l-2 18"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AUDIENCE ============ -->
+<section class="section blk" id="groups" aria-labelledby="groups-title">
+  <div class="wrap people">
+    <div class="people__copy" data-reveal>
+      <h2 class="h2" id="groups-title">For everyone with goals</h2>
+      <p class="lead">Velli works for one person, for two or for a family of up to five. In a group, a task counts only after another member confirms it.</p>
+    </div>
+    <div class="people__list" data-reveal data-carousel aria-label="Who it is for">
+      <div class="person">
+        <div class="person__art"><img src="assets/media/aud-solo.webp" alt="" width="520" height="360" loading="lazy" decoding="async"></div>
+        <h3>For yourself</h3>
+        <p>Goals, habits and a reward shop for one person.</p>
+      </div>
+      <div class="person">
+        <div class="person__art"><img src="assets/media/aud-couple.webp" alt="" width="520" height="360" loading="lazy" decoding="async"></div>
+        <h3>For a couple</h3>
+        <p>Two equal accounts that confirm each other’s tasks and can save points together.</p>
+      </div>
+      <div class="person">
+        <div class="person__art"><img src="assets/media/aud-family.webp" alt="" width="520" height="360" loading="lazy" decoding="async"></div>
+        <h3>For a family</h3>
+        <p>A parent gives the kids tasks and rewards and confirms what’s done.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="section blk" id="pricing" aria-labelledby="pricing-title">
+  <div class="wrap pricing">
+    <div class="pricing__head" data-reveal>
+      <h2 class="h2" id="pricing-title">Simple and flexible pricing</h2>
+      <p class="lead">Every plan includes the whole app. They differ in how many people use it.</p>
+      <div class="billing" role="group" aria-label="Billing period"><span class="billing__pill" aria-hidden="true"></span>
+        <button type="button" data-billing="year" aria-pressed="true">Yearly <span class="save">Save 67%</span></button>
+        <button type="button" data-billing="month" aria-pressed="false">Monthly</button>
+      </div>
+      <svg class="doodle doodle--arrow pricing__arrow" viewBox="0 0 120 50" aria-hidden="true"><path d="M6 14c22 30 64 34 98 12M92 18l13 7-9 11"/></svg>
+    </div>
+
+    <div class="plans" data-reveal>
+      <article class="plan" data-plan="personal">
+        <div>
+          <h3 class="plan__name">Personal</h3>
+          <p class="plan__who">For one person</p>
+        </div>
+        <div>
+          <p class="plan__price"><b data-price>$39.99</b><span data-per>/year</span></p>
+          <span class="plan__note" data-note>Works out to $3.33 a month, billed once a year.</span>
+          <span class="plan__short" data-note-short>That’s $3.33 a month</span>
+        </div>
+        <details class="incl" open><summary>What’s included<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <ul class="feats">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>AI chat that turns a goal into a weekly plan</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Unlimited goals, tasks and habits</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Your own reward shop</li>
+        </ul>
+        </details>
+        <button class="btn btn--primary btn--block" type="button" data-buy="personal">Buy for $39.99</button>
+      </article>
+
+      <article class="plan" data-plan="duo">
+        <div>
+          <h3 class="plan__name">Duo</h3>
+          <p class="plan__who">For two: a couple, roommates or friends</p>
+        </div>
+        <div>
+          <p class="plan__price"><b data-price>$59.99</b><span data-per>/year</span></p>
+          <span class="plan__note" data-note>Works out to $5.00 a month, billed once a year.</span>
+          <span class="plan__short" data-note-short>That’s $5.00 a month</span>
+        </div>
+        <details class="incl" open><summary>What’s included<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <ul class="feats">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Everything in Personal, for two accounts</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Confirm each other’s tasks</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>A shared points pot for a joint reward</li>
+        </ul>
+        </details>
+        <button class="btn btn--primary btn--block" type="button" data-buy="duo">Buy for $59.99</button>
+      </article>
+
+      <article class="plan" data-plan="family">
+        <div>
+          <h3 class="plan__name">Family</h3>
+          <p class="plan__who">For up to 5 people</p>
+        </div>
+        <div>
+          <p class="plan__price"><b data-price>$79.99</b><span data-per>/year</span></p>
+          <span class="plan__note" data-note>Works out to $6.67 a month, billed once a year.</span>
+          <span class="plan__short" data-note-short>That’s $6.67 a month</span>
+        </div>
+        <details class="incl" open><summary>What’s included<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <ul class="feats">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Everything in Personal, for up to five accounts</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>A parent gives out tasks and confirms them</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Group chat with photos and voice notes</li>
+        </ul>
+        </details>
+        <button class="btn btn--primary btn--block" type="button" data-buy="family">Buy for $79.99</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section blk" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq">
+    <div class="faq__head" data-reveal>
+      <h2 class="h2" id="faq-title">Got questions?</h2>
+      <p class="lead">Short answers about the AI, points, plans and kids.</p>
+      <svg class="doodle doodle--loopy faq__arrow" viewBox="0 0 140 50" aria-hidden="true"><path d="M4 30c24 0 40-2 52-12 10-8 2-16-6-10-8 6 0 20 18 22 22 2 44-4 62-14M118 10l14 6-10 12"/></svg>
+    </div>
+    <div class="qa" data-reveal>
+      <details>
+        <summary>What does the AI do?<span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="a">It asks what you want and why, turns that into a goal with a number and a date, splits it into stages and plans the nearest ones. You can change any task, day or reward yourself, or ask the AI in the chat to change it for you.</p>
+      </details>
+      <details>
+        <summary>Who decides how many points I get?<span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="a">You pick the size when you add a task (5, 10, 20 or 30 points). A habit gives 10. The bonus for dreaded tasks and the multipliers for life areas are fixed rules in the app, and the AI has no way to change them.</p>
+      </details>
+      <details>
+        <summary>Can’t I just tick everything off?<span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="a">Points go only to tasks planned in advance and checked off within their time window, and there is a daily cap. In a group, another member also has to confirm each task.</p>
+      </details>
+      <details>
+        <summary>What’s the difference between Duo and Family?<span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="a">Duo is for two people with equal rights. Family is for up to five, and one person runs the group. They give out tasks, confirm them and set the rewards.</p>
+      </details>
+      <details>
+        <summary>Can my kids use it?<span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="a">Yes, on the Family plan. A parent creates the group and gives consent for each child’s account, then sets their tasks and rewards.</p>
+      </details>
+      <details>
+        <summary>Where does it work?<span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="a">On iPhone and Android, inside Telegram and in any browser. Your plan follows you between them.</p>
+      </details>
+      <details>
+        <summary>Can I cancel?<span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="a">Yes, any time. Your plan keeps working until the end of the period you paid for.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FINAL CTA + FOOTER (один экран) ============ -->
+<div class="end" id="start">
+<section class="final" aria-labelledby="final-title">
+  <div class="wrap">
+    <div class="final__card" data-reveal>
+      <svg class="doodle doodle--spark final__spark" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 44l14-7M20 16l10 15M42 6l-2 18"/></svg>
+      <div class="final__copy">
+        <h2 class="h2" id="final-title">Start with one goal</h2>
+        <p>Pick a plan and tell Velli the one thing you want to change this year.</p>
+      </div>
+      <div class="stores" role="group" aria-label="Get Velli">
+        <button class="store" type="button" data-store="google_play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.1 2.4 13.6 12l-9.5 9.6a1.3 1.3 0 0 1-.6-1.1V3.5c0-.5.2-.9.6-1.1z" fill="#00C3FF"/><path d="m16.9 8.7-3.3 3.3-9.5-9.6c.4-.2.9-.2 1.3 0l11.5 6.3z" fill="#00E676"/><path d="m16.9 15.3-11.5 6.3c-.4.2-.9.2-1.3 0l9.5-9.6 3.3 3.3z" fill="#FF3D57"/><path d="M20.3 12c0 .5-.3 1-.7 1.2l-2.7 2.1-3.3-3.3 3.3-3.3 2.7 2.1c.4.2.7.7.7 1.2z" fill="#FFC400"/></svg>
+          <span><small>Get it on</small><b>Google Play</b></span>
+        </button>
+        <button class="store" type="button" data-store="app_store">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2-1.1 2.8-2.3.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-.9-2.5-3.8zM14.1 5.9c.6-.8 1.1-1.8.9-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1.1.1 2.1-.5 2.8-1.3z"/></svg>
+          <span><small>Download on the</small><b>App Store</b></span>
+        </button>
+        <button class="store store--tg" type="button" data-store="telegram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2AABEE"/><path fill="#fff" d="m5.4 11.7 11.2-4.3c.5-.2 1 .1.8.9l-1.9 9c-.1.6-.5.8-1.1.5l-2.9-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3 5.4-4.9c.2-.2 0-.3-.3-.1l-6.7 4.2-2.9-.9c-.6-.2-.6-.6.2-.9z"/></svg>
+          <span><small>Open in</small><b>Telegram</b></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__row">
+      <div class="footer__brand">
+        <span class="logo">
+          <span class="logo__mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12.5l4 4L18 8.5"/></svg></span>
+          <span class="logo__name">Velli</span>
+        </span>
+        <span class="footer__copy">© 2026 Velli</span>
+      </div>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="#how">How it works</a>
+        <a href="#rewards">Rewards</a>
+        <a href="#pricing" data-cta="footer">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+    <ol class="sources" aria-label="Sources">
+      <li id="src-1"><span>AppsFlyer, app retention benchmarks. Average day-30 retention across apps was about 2–4% in 2024.</span></li>
+      <li id="src-2"><span>Singh B., Murphy A., Maher C., Smith A. E. Time to form a habit: a systematic review and meta-analysis of health behaviour habit formation and its determinants. <i>Healthcare</i>, 2024, 12(23), 2488.</span></li>
+      <li id="src-3"><span>Harkin B., Webb T. L., Chang B. P. I. et al. Does monitoring goal progress promote goal attainment? A meta-analysis of the experimental evidence. <i>Psychological Bulletin</i>, 2016, 142(2), 198–229.</span></li>
+    </ol>
+  </div>
+  <span class="shape shape--foot" aria-hidden="true"></span>
+</footer>
+</div>
+
+<!-- ============ PURCHASE TEST DIALOG ============ -->
+<dialog class="dlg" id="buy-dialog" aria-labelledby="buy-title">
+  <div class="dlg__inner">
+    <div class="dlg__top">
+      <span class="dlg__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18M12 9v11M12 9c-1.5-3.5-6-4-6-1.2C6 9 12 9 12 9zm0 0c1.5-3.5 6-4 6-1.2C18 9 12 9 12 9z"/></svg></span>
+      <button class="dlg__close" type="button" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+
+    <div class="dlg__step" data-step="form">
+      <h2 id="buy-title">Velli isn’t open yet</h2>
+      <div class="dlg__choice"><b data-dlg-plan>Personal</b><span data-dlg-price>$39.99 a year</span></div>
+      <p data-kind="buy">Thanks for choosing this plan. We’re letting people in a few at a time, and you haven’t been charged.</p>
+      <p data-kind="buy">Leave your email and we’ll write when your spot opens. The price you picked stays yours.</p>
+      <p data-kind="store" hidden>Velli isn’t in <span data-dlg-store>Google Play</span> yet. We’re letting people in a few at a time.</p>
+      <p data-kind="store" hidden>Leave your email and we’ll write as soon as Velli is there.</p>
+      <form id="buy-form" novalidate>
+        <label for="buy-email">Email</label>
+        <div class="dlg__field">
+          <input id="buy-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" aria-describedby="buy-err">
+          <button class="btn btn--primary" type="submit">Save my spot</button>
+        </div>
+        <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="dlg__err" id="buy-err" role="alert" hidden>Enter an email like name@example.com.</p>
+      </form>
+    </div>
+
+    <div class="dlg__step" data-step="done" hidden>
+      <h2 id="buy-done-title">Your spot is saved</h2>
+      <p data-kind="buy">We’ll write to <b data-dlg-email></b> when Velli opens, with <span data-dlg-plan>Personal</span> at <span data-dlg-price>$39.99 a year</span>.</p>
+      <p data-kind="store" hidden>We’ll write to <b data-dlg-email></b> when Velli is in <span data-dlg-store>Google Play</span>.</p>
+      <form class="dlg__ask" id="ask-form" novalidate>
+        <label for="ask-text">What goal would you start with? <span class="dlg__opt">Optional</span></label>
+        <div class="dlg__field">
+          <input id="ask-text" name="answer" type="text" maxlength="300" autocomplete="off" placeholder="For example, run 10 km by June">
+          <button class="btn btn--ghost" type="submit">Send</button>
+        </div>
+      </form>
+      <p class="dlg__thanks" hidden>Thanks, your answer is saved.</p>
+      <button class="btn btn--primary btn--block" type="button" data-close>Done</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="assets/landing.js" defer></script>
+</body>
+</html>
