@@ -145,7 +145,8 @@ sup a:hover { text-decoration: underline; }
 .hero__visual { position: relative; height: min(580px, 42vw, calc(100svh - var(--header-h) - 136px)); min-height: 320px; }
 /* синие фигуры за телефоном в исходном виде (Денис 26.11 попросил вернуть как было) */
 .shape--a { right: 2%; top: 4%; width: 46%; height: 58%; background: var(--blue); clip-path: polygon(22% 0, 100% 6%, 86% 100%, 0 82%); }
-.shape--b { left: 6%; bottom: 2%; width: 42%; height: 40%; background: var(--blue-400); clip-path: polygon(0 18%, 88% 0, 100% 100%, 12% 86%); }
+/* нижняя фигура целиком подложена под низ телефона: выходит за его левый, нижний и правый край, телефон из неё не вылезает */
+.shape--b { left: 1%; bottom: -4%; width: 64%; height: 46%; background: var(--blue-400); clip-path: polygon(14% 16%, 88% 0, 100% 100%, 0 90%); }
 .hero__stage { position: absolute; left: 17%; top: 4%; height: 90%; aspect-ratio: 390 / 844; }
 .appcard { position: absolute; margin: 0; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow-lg); overflow: hidden; }
 /* карточка в пропорциях экрана телефона (390×844), запись видна целиком; белая рамка нарисована тенью и не съедает место */
@@ -370,7 +371,6 @@ sup a:hover { text-decoration: underline; }
 .sources li { display: flex; gap: 8px; }
 .sources li::before { counter-increment: src; content: counter(src) "."; flex: none; min-width: 14px; font-weight: 900; color: var(--ink-2); }
 .sources li:target { color: var(--ink); background: #E3ECF8; border-radius: 6px; }
-.shape--foot { right: 18%; bottom: -1px; width: 220px; height: 90px; background: var(--blue); clip-path: polygon(30% 0, 100% 100%, 0 100%); }
 
 /* ---------- точки под рядами, которые листаются вбок ---------- */
 .dots { display: none; justify-content: center; gap: 2px; margin-top: 10px; }
@@ -478,7 +478,7 @@ sup a:hover { text-decoration: underline; }
   .hero__visual { height: clamp(320px, 86vw, 520px); min-height: 0; }
   .hero__stage { left: 50%; top: 5%; height: 90%; translate: -78% 0; }
   .shape--a { right: 6%; width: 50%; height: 64%; }
-  .shape--b { left: 4%; width: 46%; height: 44%; }
+  .shape--b { left: 2%; width: 66%; height: 48%; }
   .appcard--tile { right: 8%; bottom: 6%; width: 30%; max-width: 150px; }
   .hero__loop { width: 70px; height: 70px; right: 0; bottom: 60%; }
 
@@ -581,7 +581,6 @@ sup a:hover { text-decoration: underline; }
   .stores { grid-template-columns: 1fr 1fr; width: 100%; gap: 10px; }
   .store { justify-content: center; padding: 0 10px; height: 50px; }
   .store--tg { grid-column: 1 / -1; }
-  .shape--foot { right: 8%; width: 140px; height: 60px; }
   .dlg__inner { padding: 22px; }
   .dlg h2 { font-size: 24px; }
 }
