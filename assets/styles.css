@@ -269,8 +269,7 @@ sup a:hover { text-decoration: underline; }
 
 /* ---------- тарифы ---------- */
 .pricing { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.7fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
-.pricing__head { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding-bottom: 56px; }
-.pricing__arrow { width: 110px; height: 46px; left: 20%; bottom: 0; }
+.pricing__head { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .billing { position: relative; display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: #E8EBF0; }
 .billing button {
   position: relative;
@@ -314,9 +313,8 @@ sup a:hover { text-decoration: underline; }
 
 /* ---------- вопросы ---------- */
 /* вопросы: одна узкая колонка по центру */
-.faq { display: flex; flex-direction: column; align-items: center; gap: clamp(20px, 3vw, 36px); }
+.faq { position: relative; display: flex; flex-direction: column; align-items: center; gap: clamp(20px, 3vw, 36px); }
 .faq__head { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
-.faq__arrow { width: 130px; height: 46px; right: calc(100% + 16px); top: 6px; }
 .qa { width: 100%; max-width: 820px; border-top: 1.5px solid var(--line-2); }
 .qa details { border-bottom: 1.5px solid var(--line-2); }
 .qa summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; font-size: 18px; font-weight: 800; line-height: 1.35; }
@@ -371,6 +369,41 @@ sup a:hover { text-decoration: underline; }
 .sources li { display: flex; gap: 8px; }
 .sources li::before { counter-increment: src; content: counter(src) "."; flex: none; min-width: 14px; font-weight: 900; color: var(--ink-2); }
 .sources li:target { color: var(--ink); background: #E3ECF8; border-radius: 6px; }
+
+/* ---------- иллюстрации людей (DiceBear Notionists, CC0) по сайту ----------
+   Тот же стиль, что в карточках "для кого": чёрный штрих, белая заливка, за человеком цветной кружок. */
+.deco { position: relative; margin: 0; pointer-events: none; }
+.deco::before { content: ""; position: absolute; left: 50%; bottom: 4%; width: 74%; aspect-ratio: 1; translate: -50% 0; border-radius: 999px; background: var(--c, #D7E3F4); }
+.deco img { position: relative; display: block; width: 100%; height: auto; }
+.deco--cheer { --c: #E4E0F3; width: 170px; margin-top: 10px; }
+.deco--ok { --c: #DCEFE4; width: 132px; margin-top: 6px; }
+.deco--idea { --c: #D7E3F4; position: absolute; left: 0; bottom: 0; width: 170px; }
+/* финал: двое стоят на нижнем краю синей полосы по бокам */
+.final__card { min-height: 220px; justify-content: center; }
+.deco--phone, .deco--wave { --c: #3E7BD1; position: absolute; bottom: calc(-1 * clamp(48px, 6vw, 88px)); width: 190px; }
+.deco--phone { left: 0; }
+.deco--wave { right: 0; width: 210px; }
+@media (min-width: 961px) and (max-height: 790px) {
+  .deco--cheer { width: 130px; margin-top: 4px; }
+  .deco--ok { width: 104px; }
+  .deco--idea { width: 140px; }
+  .deco--phone { width: 160px; }
+  .deco--wave { width: 176px; }
+}
+@media (max-width: 1100px) {
+  .deco--idea { display: none; }
+}
+@media (max-width: 960px) {
+  .deco--phone, .deco--wave { display: none; }
+  .final__card { min-height: 0; }
+}
+@media (max-width: 760px) {
+  .deco--ok { display: none; }
+  .deco--cheer { width: 130px; }
+}
+@media (max-width: 560px) and (max-height: 790px) {
+  .deco--cheer { display: none; }
+}
 
 /* ---------- точки под рядами, которые листаются вбок ---------- */
 .dots { display: none; justify-content: center; gap: 2px; margin-top: 10px; }
@@ -437,7 +470,7 @@ sup a:hover { text-decoration: underline; }
   .hero__lead { font-size: 16.5px; }
   .hero__spark { top: -40px; width: 44px; height: 44px; }
   .stat__num { font-size: clamp(40px, 4vw, 56px); }
-  .how__head, .pricing__head, .faq__head { padding-bottom: 44px; }
+  .how__head { padding-bottom: 44px; }
   .tab__text { font-size: 14px; }
   .phoneshot { --reserve: 128px; }
   .trio { --reserve: 222px; }
