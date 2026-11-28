@@ -300,11 +300,32 @@
     document.documentElement.classList.add('is-past-hero');
   }
 
-  /* ---------- шапка с тенью после прокрутки ---------- */
+  /* ---------- шапка: меню на телефоне и подсветка текущего раздела ---------- */
   var header = document.getElementById('header');
-  function onScroll() { if (header) header.classList.toggle('is-scrolled', window.scrollY > 8); }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  var burger = header && header.querySelector('.header__burger');
+  function setMenu(open) {
+    if (!header || !burger) return;
+    header.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  if (burger) {
+    burger.addEventListener('click', function () { setMenu(!header.classList.contains('is-open')); });
+    Array.prototype.forEach.call(header.querySelectorAll('.nav a'), function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    document.addEventListener('click', function (e) { if (!header.contains(e.target)) setMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  }
+  var navLinks = header ? Array.prototype.slice.call(header.querySelectorAll('.nav a[href^="#"]')) : [];
+  if (navLinks.length && 'IntersectionObserver' in window) {
+    // раздел считается текущим, когда пересекает середину экрана
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var id = en.target.id;
+        navLinks.forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('href') === '#' + id ? 'true' : 'false'); });
+      });
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    Array.prototype.forEach.call(document.querySelectorAll('main > section[id], #start'), function (sec) { spy.observe(sec); });
+  }
 
   /* ---------- узкие экраны: ряды карточек листаются вбок, под ними точки ---------- */
   Array.prototype.forEach.call(document.querySelectorAll('[data-carousel]'), function (row) {
