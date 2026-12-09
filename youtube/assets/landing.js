@@ -479,11 +479,18 @@
     });
   }
 
+  /* ---------- версия youtube: сноски свёрнуты в подвале, ссылка на сноску их раскрывает ---------- */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#src-"]');
+    var box = document.querySelector('details.srcs');
+    if (a && box) box.open = true;
+  });
+
   /* ---------- состав тарифа: на ПК всегда открыт, на телефоне свёрнут ---------- */
   var mqPlans = window.matchMedia('(max-width: 760px)');
   var incl = document.querySelectorAll('details.incl');
   function syncIncl() {
-    Array.prototype.forEach.call(incl, function (d) { d.open = !mqPlans.matches; });
+    Array.prototype.forEach.call(incl, function (d) { d.open = true; }); // версия youtube: состав виден и на телефоне
   }
   Array.prototype.forEach.call(incl, function (d) {
     d.addEventListener('toggle', function () {

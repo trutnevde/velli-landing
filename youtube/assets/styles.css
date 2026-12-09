@@ -791,3 +791,79 @@ sup a:hover { text-decoration: underline; }
 
 /* русская версия: русские слова длиннее, заголовку первого экрана нужна строка пошире */
 .hero h1 { max-width: 11em; }
+
+/* версия youtube: под цифрами проблемы пять фактов по сферам жизни со сносками */
+.stakes { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; max-width: 1080px; }
+.stakes__title { font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }
+.stakes__list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; width: 100%; margin: 0; padding: 0; list-style: none; }
+.stakes__list li { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 16px; text-align: left; border-radius: 16px; background: rgba(255, 255, 255, .06); }
+.stakes__area { font-size: 12.5px; font-weight: 800; color: rgba(255, 255, 255, .55); }
+.stakes__num { font-size: clamp(22px, 2vw, 30px); font-weight: 900; line-height: 1.1; color: #fff; white-space: nowrap; }
+.stakes__text { font-size: 13px; line-height: 1.4; color: rgba(255, 255, 255, .72); }
+.stakes sup a, .section--dark sup a { color: #9DBBEA; }
+
+/* версия youtube: важное на телефоне не прячем, карточки «для кого» стоят списком, состав тарифа открыт */
+@media (max-width: 960px) {
+  .stakes__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .people__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+}
+@media (max-width: 760px) {
+  .incl summary { display: none; }
+  .incl .feats { padding-top: 8px; gap: 3px; }
+  .feats li { font-size: 13px; line-height: 1.35; }
+  .feats svg { margin-top: 1px; }
+}
+@media (max-width: 560px) {
+  .stakes { gap: 8px; }
+  .stakes__title { font-size: 11.5px; }
+  .stakes__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .stakes__list li { padding: 8px 10px; gap: 2px; border-radius: 12px; }
+  .stakes__list li:last-child { grid-column: 1 / -1; }
+  .stakes__area { font-size: 11px; }
+  .stakes__num { font-size: 19px; }
+  .stakes__text { font-size: 11.5px; line-height: 1.3; }
+  .people__list { grid-template-columns: 1fr; gap: 8px; }
+  .person { display: grid; grid-template-columns: 84px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-items: center; padding: 8px 14px; text-align: left; }
+  .person__art { grid-row: 1 / span 2; width: 84px; max-width: none; margin: 0; }
+  .person h3 { align-self: end; }
+  .person p { align-self: start; text-wrap: pretty; }
+}
+
+/* версия youtube: блок проблемы плотнее, сноски в подвале свёрнуты, состав тарифа на телефоне в строку */
+.section--dark .problem { gap: clamp(18px, 2.6vw, 34px); }
+.section--dark .stat__num { font-size: clamp(38px, 3.8vw, 56px); }
+.srcs { position: relative; z-index: 1; margin-top: 14px; }
+.srcs summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; font-size: 13px; font-weight: 800; color: var(--muted); }
+.srcs summary::-webkit-details-marker { display: none; }
+.srcs summary::after { content: "+"; font-weight: 900; }
+.srcs[open] summary::after { content: "−"; }
+.srcs .sources { margin-top: 8px; }
+@media (max-width: 760px) {
+  .feats { flex-direction: row; flex-wrap: wrap; gap: 0 10px; }
+  .incl .feats { gap: 0 10px; padding-top: 6px; }
+  .feats li { font-size: 12px; line-height: 1.4; gap: 4px; }
+  .billing button { white-space: nowrap; }
+  .feats svg { width: 12px; height: 12px; margin-top: 2px; }
+}
+@media (max-width: 560px) {
+  .problem__head .lead { display: none; }
+  .plan .btn { height: 40px; margin-top: 6px; }
+  .plans { gap: 8px; }
+  .section--dark .stat { padding: 8px 0; }
+  .section--dark .stat__num { font-size: 28px; min-width: 3.4em; }
+  .section--dark .stat__text { font-size: 13px; line-height: 1.35; }
+}
+
+/* самые низкие телефоны, версия youtube */
+@media (max-width: 560px) and (max-height: 700px) {
+  .stakes__title { display: none; }
+  .section--dark .stat { padding: 5px 0; }
+  .stakes__list li { padding: 6px 8px; }
+  .plan__short { display: none; }
+  .pricing h2 { font-size: 21px; }
+  .plan { padding: 7px 12px; }
+  .plan .btn { height: 36px; margin-top: 6px; }
+  .billing button { height: 32px; }
+  .pricing__head { gap: 8px; }
+  .plans { gap: 6px; }
+}

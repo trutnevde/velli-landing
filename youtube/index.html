@@ -47,7 +47,7 @@
     <div class="hero__copy">
       <svg class="doodle doodle--spark hero__spark" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 44l14-7M20 16l10 15M42 6l-2 18"/></svg>
       <h1 id="hero-title">К большой цели неделя за неделей</h1>
-      <p class="hero__lead">Расскажите ИИ, чего хотите добиться. Он распишет неделю, а за каждую выполненную задачу начислит баллы на вашу награду.</p>
+      <p class="hero__lead">Расскажите ИИ о цели, и он распишет неделю. Баллы за выполненное считает код по постоянным правилам, а награды вы назначаете сами.</p>
       <div class="hero__actions">
         <a class="btn btn--primary btn--lg" href="#pricing" data-cta="hero">Начать со своей цели <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="play-link" href="#how"><span class="play-link__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></span>Как это работает</a>
@@ -83,17 +83,27 @@
     </div>
     <div class="stats" data-reveal>
       <div class="stat">
+        <span class="stat__num">39%</span>
+        <p class="stat__text">россиян не строят планов на будущее.<sup><a href="#src-4" aria-label="Источник 4">4</a></sup></p>
+      </div>
+      <div class="stat">
         <span class="stat__num">~97%</span>
-        <p class="stat__text">людей, установивших новое приложение, перестают его открывать в течение 30 дней.<sup><a href="#src-1" aria-label="Источник 1">1</a></sup></p>
+        <p class="stat__text">людей перестают открывать новое приложение за 30 дней.<sup><a href="#src-1" aria-label="Источник 1">1</a></sup></p>
       </div>
       <div class="stat">
         <span class="stat__num">59–66</span>
-        <p class="stat__text">дней в среднем (медиана) нужно, чтобы новая привычка стала автоматической.<sup><a href="#src-2" aria-label="Источник 2">2</a></sup></p>
+        <p class="stat__text">дней (медиана) нужно, чтобы привычка стала автоматической.<sup><a href="#src-2" aria-label="Источник 2">2</a></sup></p>
       </div>
-      <div class="stat">
-        <span class="stat__num">138</span>
-        <p class="stat__text">исследований в одном обзоре показывают, что отслеживание прогресса помогает достигать целей.<sup><a href="#src-3" aria-label="Источник 3">3</a></sup></p>
-      </div>
+    </div>
+    <div class="stakes" data-reveal>
+      <p class="stakes__title">Цифры по сферам жизни</p>
+      <ul class="stakes__list">
+        <li><span class="stakes__area">Психика</span><b class="stakes__num">322 млн</b><span class="stakes__text">человек в мире живут с депрессией<sup><a href="#src-5" aria-label="Источник 5">5</a></sup></span></li>
+        <li><span class="stakes__area">Здоровье</span><b class="stakes__num">+42%</b><span class="stakes__text">первичной заболеваемости ожирением в России за 4 года<sup><a href="#src-6" aria-label="Источник 6">6</a></sup></span></li>
+        <li><span class="stakes__area">Финансы</span><b class="stakes__num">55%</b><span class="stakes__text">семей без денежного запаса<sup><a href="#src-7" aria-label="Источник 7">7</a></sup></span></li>
+        <li><span class="stakes__area">Карьера</span><b class="stakes__num">70%</b><span class="stakes__text">работников за год сталкивались с выгоранием<sup><a href="#src-8" aria-label="Источник 8">8</a></sup></span></li>
+        <li><span class="stakes__area">Семья</span><b class="stakes__num">97%</b><span class="stakes__text">детей 7–13 лет пользуются гаджетами<sup><a href="#src-9" aria-label="Источник 9">9</a></sup></span></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -103,7 +113,7 @@
   <div class="wrap how">
     <div class="how__side" data-reveal>
       <h2 class="h2" id="how-title">Один разговор, и неделя спланирована</h2>
-      <p class="lead">Расскажите Belvi о цели. ИИ задаст пару вопросов и распланирует первую неделю.</p>
+      <p class="lead">Расскажите Belvi о цели, и ИИ сразу распишет первую неделю по дням.</p>
       <ol class="tabs" data-tabs role="tablist" aria-label="Три шага">
         <li role="presentation"><button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab data-src="assets/media/full-step-goal.mp4" data-poster="assets/media/full-step-goal.webp" data-label="Запись экрана: выбрана цель пробежать 10 км, ИИ ставит срок 3 месяца"><span class="tab__num">1</span><span class="tab__body"><b>Поставьте цель</b><span class="tab__text">Напишите или скажите голосом. ИИ превратит желание в цель с числом и сроком.</span></span></button></li>
         <li role="presentation"><button class="tab" type="button" role="tab" aria-selected="false" data-tab data-src="assets/media/full-step-plan.mp4" data-poster="assets/media/full-step-plan.webp" data-label="Запись экрана: план первой недели с задачами по дням и двумя привычками"><span class="tab__num">2</span><span class="tab__body"><b>Получите план</b><span class="tab__text">Первая неделя расписана по дням, плюс пара привычек.</span></span></button></li>
@@ -165,7 +175,7 @@
       <h2 class="h2" id="groups-title">Держите курс вместе</h2>
       <p class="lead">Belvi подходит одному человеку, паре или семье до пяти человек. В группе задача засчитывается, только когда её подтвердит другой участник.</p>
     </div>
-    <div class="people__list" data-reveal data-carousel aria-label="Для кого">
+    <div class="people__list" data-reveal aria-label="Для кого">
       <div class="person">
         <div class="person__art"><img src="../assets/media/aud-solo.webp" alt="" width="520" height="360" loading="lazy" decoding="async"></div>
         <h3>Для себя</h3>
@@ -192,7 +202,7 @@
       <h2 class="h2" id="pricing-title">Весь Belvi от 333 ₽ в месяц</h2>
       <p class="lead">В каждом тарифе всё приложение, тарифы отличаются только числом людей. Отменить можно в любой момент.</p>
       <div class="billing" role="group" aria-label="Период оплаты"><span class="billing__pill" aria-hidden="true"></span>
-        <button type="button" data-billing="year" aria-pressed="true">За год <span class="save">Выгода больше 50%</span></button>
+        <button type="button" data-billing="year" aria-pressed="true">За год <span class="save">Выгода от 50%</span></button>
         <button type="button" data-billing="month" aria-pressed="false">Помесячно</button>
       </div>
       <figure class="deco deco--ok" aria-hidden="true"><img src="../assets/media/deco-ok.webp" alt="" width="328" height="360" loading="lazy" decoding="async"></figure>
@@ -211,8 +221,8 @@
         </div>
         <details class="incl" open><summary>Что входит<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <ul class="feats">
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ИИ-чат, который превращает цель в план на неделю</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Цели, задачи и привычки без ограничений</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ИИ составляет план на неделю</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Цели и привычки без ограничений</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Свой магазин наград</li>
         </ul>
         </details>
@@ -222,7 +232,7 @@
       <article class="plan" data-plan="duo">
         <div>
           <h3 class="plan__name">Пара</h3>
-          <p class="plan__who">Для двоих, пары, соседей или друзей</p>
+          <p class="plan__who">Пара, соседи или друзья</p>
         </div>
         <div>
           <p class="plan__price"><b data-price>5 490 ₽</b><span data-per>/год</span></p>
@@ -231,9 +241,9 @@
         </div>
         <details class="incl" open><summary>Что входит<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <ul class="feats">
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Всё из тарифа Личный для двух аккаунтов</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Подтверждение задач друг друга</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Общая копилка баллов на совместную награду</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Всё из Личного на двоих</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Взаимное подтверждение задач</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Общая копилка баллов</li>
         </ul>
         </details>
         <button class="btn btn--primary btn--block" type="button" data-buy="duo">Купить за 5 490 ₽</button>
@@ -251,8 +261,8 @@
         </div>
         <details class="incl" open><summary>Что входит<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <ul class="feats">
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Всё из тарифа Личный для пяти аккаунтов</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Родитель раздаёт задачи и подтверждает их</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Всё из Личного на пятерых</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Родитель раздаёт и проверяет задачи</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Групповой чат с фото и голосовыми</li>
         </ul>
         </details>
@@ -314,7 +324,7 @@
       <figure class="deco deco--wave" aria-hidden="true"><img src="../assets/media/deco-wave.webp" alt="" width="373" height="360" loading="lazy" decoding="async"></figure>
       <svg class="doodle doodle--spark final__spark" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 44l14-7M20 16l10 15M42 6l-2 18"/></svg>
       <div class="final__copy">
-        <h2 class="h2" id="final-title">Начните неделю с одной цели</h2>
+        <h2 class="h2" id="final-title">К своей цели неделя за неделей</h2>
         <p>Выберите магазин и оставьте почту. Мы напишем, когда откроется место.</p>
       </div>
       <div class="stores" role="group" aria-label="Скачать Belvi">
@@ -352,11 +362,19 @@
         <a href="#faq">Вопросы</a>
       </nav>
     </div>
+    <details class="srcs"><summary>Источники цифр</summary>
     <ol class="sources" aria-label="Источники">
       <li id="src-1"><span>AppsFlyer, отчёт об удержании в приложениях. Среднее удержание на 30-й день в 2024 году было около 2–4%.</span></li>
       <li id="src-2"><span>Singh B., Murphy A., Maher C., Smith A. E. Time to form a habit: a systematic review and meta-analysis of health behaviour habit formation and its determinants. <i>Healthcare</i>, 2024, 12(23), 2488.</span></li>
       <li id="src-3"><span>Harkin B., Webb T. L., Chang B. P. I. et al. Does monitoring goal progress promote goal attainment? A meta-analysis of the experimental evidence. <i>Psychological Bulletin</i>, 2016, 142(2), 198–229.</span></li>
+      <li id="src-4"><span>ВЦИОМ, опрос о планах на будущее, 2024.</span></li>
+      <li id="src-5"><span>ВОЗ, данные о депрессии и тревожных расстройствах в мире, 2023.</span></li>
+      <li id="src-6"><span>Правительство РФ, данные о первичной заболеваемости ожирением, 2025.</span></li>
+      <li id="src-7"><span>Банк России и инФОМ, опрос о сбережениях семей, январь 2026.</span></li>
+      <li id="src-8"><span>Зарплата.ру и Ренессанс Страхование, опрос о выгорании, июнь 2026, 2 866 человек.</span></li>
+      <li id="src-9"><span>НИУ ВШЭ, исследование об использовании гаджетов детьми, 2025.</span></li>
     </ol>
+    </details>
   </div>
 </footer>
 </div>
