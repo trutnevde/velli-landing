@@ -161,8 +161,7 @@ sup a:hover { text-decoration: underline; }
 .hero h1 { font-size: clamp(44px, 5.2vw, 76px); font-weight: 900; line-height: 1; letter-spacing: -.025em; max-width: 9em; text-wrap: balance; }
 .hero__lead { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: var(--muted); max-width: 27em; text-wrap: pretty; }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin-top: 4px; }
-/* версия youtube: под кнопкой строка, снимающая страх (цена и отмена), ниже два честных доказательства */
-.hero__fud { margin-top: -10px; font-size: 14px; font-weight: 700; color: var(--muted); }
+/* версия youtube: под кнопками два честных доказательства */
 .proof { display: flex; flex-direction: column; gap: 10px; margin: 4px 0 0; padding: 16px 0 0; list-style: none; border-top: 1px solid rgba(23, 32, 54, .1); font-size: 15px; font-weight: 700; line-height: 1.35; color: var(--ink-2); }
 .proof li { display: flex; align-items: center; gap: 12px; }
 .proof__icon { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 10px; background: var(--blue-50); color: var(--blue-600); }
@@ -540,7 +539,6 @@ sup a:hover { text-decoration: underline; }
   .hero__copy { gap: 14px; }
   .hero__spark { top: -22px; left: auto; right: 4%; width: 40px; height: 40px; }
   .hero__visual { height: clamp(340px, 76vw, 440px); min-height: 0; }
-  .hero__fud { margin-top: -6px; }
   .proof { gap: 8px; padding-top: 12px; font-size: 14px; }
   .proof__icon { width: 28px; height: 28px; border-radius: 8px; }
   .proof__icon svg { width: 16px; height: 16px; }
@@ -740,7 +738,7 @@ sup a:hover { text-decoration: underline; }
   .hero__copy > h1, .hero__lead, .hero__actions { animation: rise .55s var(--ease-out) both; }
   .hero__lead { animation-delay: .08s; }
   .hero__actions { animation-delay: .16s; }
-  .hero__fud, .proof { animation: rise .55s var(--ease-out) .24s both; }
+  .proof { animation: rise .55s var(--ease-out) .24s both; }
   .shape--a { animation: shape-in .7s var(--ease-out) .1s both; }
   .shape--b { animation: shape-in .7s var(--ease-out) .16s both; }
   .hero__phone { animation: card-in .6s var(--ease-out) .2s both; }
