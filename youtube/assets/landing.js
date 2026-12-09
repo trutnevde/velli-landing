@@ -8,16 +8,16 @@
     // Готовый приёмник для Google Таблицы лежит в tracking/google-apps-script.gs, инструкция в README.md.
     endpoint: '',
     // Метка версии страницы. Её видно в каждом событии, по ней сравнивают варианты цен и текстов.
-    variant: 'en-usd-v2-yt',
+    variant: 'ru-rub-v2-yt',
     // Номер счётчика Яндекс Метрики, если он подключён на странице. Тогда события станут целями.
     metrikaId: null,
-    currency: 'USD'
+    currency: 'RUB'
   };
 
   var PLANS = {
-    personal: { name: 'Personal', month: 9.99, year: 39.99 },
-    duo: { name: 'Duo', month: 14.99, year: 59.99 },
-    family: { name: 'Family', month: 19.99, year: 79.99 }
+    personal: { name: 'Личный', month: 690, year: 3990 },
+    duo: { name: 'Пара', month: 990, year: 5490 },
+    family: { name: 'Семья', month: 1190, year: 6990 }
   };
 
   var LOG_KEY = 'velli_test_log';
@@ -96,8 +96,8 @@
 
   /* ---------- цены ---------- */
   var billing = 'year';
-  function money(v) { return '$' + v.toFixed(2); }
-  function priceText(p, b) { return money(p[b]) + (b === 'year' ? ' a year' : ' a month'); }
+  function money(v) { return Math.round(v).toLocaleString('ru-RU') + '\u00a0₽'; }
+  function priceText(p, b) { return money(p[b]) + (b === 'year' ? ' в год' : ' в месяц'); }
 
   function renderPrices() {
     var cards = document.querySelectorAll('.plan[data-plan]');
@@ -106,13 +106,13 @@
       if (!p) return;
       var v = p[billing];
       card.querySelector('[data-price]').textContent = money(v);
-      card.querySelector('[data-per]').textContent = billing === 'year' ? '/year' : '/month';
+      card.querySelector('[data-per]').textContent = billing === 'year' ? '/год' : '/мес';
       card.querySelector('[data-note]').textContent = billing === 'year'
-        ? 'Works out to ' + money(p.year / 12) + ' a month, billed once a year.'
-        : 'Billed every month. Cancel any time.';
-      card.querySelector('[data-buy]').textContent = 'Buy for ' + money(v);
+        ? 'Выходит ' + money(p.year / 12) + ' в месяц, оплата раз в год.'
+        : 'Оплата каждый месяц. Отменить можно в любой момент.';
+      card.querySelector('[data-buy]').textContent = 'Купить за ' + money(v);
       var short = card.querySelector('[data-note-short]');
-      if (short) short.textContent = billing === 'year' ? 'That’s ' + money(p.year / 12) + ' a month' : 'Cancel any time';
+      if (short) short.textContent = billing === 'year' ? 'Это ' + money(p.year / 12) + ' в месяц' : 'Отмена в любой момент';
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-billing]'), function (btn) {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-billing') === billing ? 'true' : 'false');
@@ -177,7 +177,7 @@
   function setKind(kind) {
     Array.prototype.forEach.call(dlg.querySelectorAll('[data-kind]'), function (el) { el.hidden = el.getAttribute('data-kind') !== kind; });
   }
-  var STORES = { google_play: 'Google Play', app_store: 'the App Store', telegram: 'Telegram' };
+  var STORES = { google_play: 'Google Play', app_store: 'App Store', telegram: 'Telegram' };
   var STORE_SHORT = { google_play: 'Google Play', app_store: 'App Store', telegram: 'Telegram' };
   function openStore(key) {
     if (!STORES[key]) return;
@@ -186,7 +186,7 @@
     setKind('store');
     fill('[data-dlg-store]', STORES[key]);
     fill('[data-dlg-plan]', STORE_SHORT[key]);
-    fill('[data-dlg-price]', 'Early access');
+    fill('[data-dlg-price]', 'Ранний доступ');
     showDialog();
   }
   function openBuy(planKey) {
