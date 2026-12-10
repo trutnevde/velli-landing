@@ -92,8 +92,8 @@ sup a:hover { text-decoration: underline; }
 .btn:hover svg { transform: translateX(3px); }
 .btn--primary { background: var(--blue); color: #fff; }
 .btn--primary:hover { background: var(--blue-600); }
-.btn--dark { background: var(--navy); color: #fff; height: 44px; padding: 0 18px; font-size: 15px; }
-.btn--dark:hover { background: #111827; }
+.btn--line { background: var(--card); color: var(--ink); height: 44px; padding: 0 20px; font-size: 15px; box-shadow: inset 0 0 0 1.5px var(--line-2); }
+.btn--line:hover { color: var(--blue-600); box-shadow: inset 0 0 0 1.5px #9DBDEA; }
 .btn--ghost { background: var(--blue-50); color: var(--blue-600); }
 .btn--ghost:hover { background: #DCE8F7; }
 .btn--sm { height: 40px; padding: 0 18px; font-size: 15px; }
@@ -156,15 +156,12 @@ sup a:hover { text-decoration: underline; }
 .proof sup a { color: var(--blue-600); text-decoration: none; font-weight: 600; }
 .hero__visual { position: relative; height: min(580px, calc(100svh - var(--header-h) - 110px)); min-height: 360px; }
 .shape--a { right: 6%; top: 3%; width: 50%; height: 62%; background: var(--blue); clip-path: polygon(22% 0, 100% 6%, 86% 100%, 0 82%); }
-.shape--b { left: 14%; bottom: 0; width: 62%; height: 42%; background: var(--blue-400); clip-path: polygon(14% 16%, 88% 0, 100% 100%, 0 90%); }
 .hero__phone { position: absolute; left: 52%; top: 50%; height: 94%; aspect-ratio: 390 / 844; margin: 0; padding: 9px; border-radius: 44px; background: #1D2638; translate: -50% -50%; rotate: -3deg; box-shadow: var(--shadow-lg); }
 .hero__video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; border-radius: 35px; background: #F3F8FD; }
 .hcard { position: absolute; z-index: 2; margin: 0; overflow: hidden; border-radius: 18px; background: #F3F8FC; box-shadow: var(--shadow-lg); }
 .hcard img { display: block; width: 100%; height: auto; }
 .hcard--points { left: 0; top: 13%; width: min(38%, 210px); rotate: -4deg; }
-.hcard--areas { left: 2%; bottom: 9%; width: min(58%, 320px); background: #fff; rotate: 2deg; }
 .hcard--tile { right: 0; top: 40%; width: min(30%, 170px); background: #fff; rotate: 6deg; }
-.hero__loop { width: 92px; height: 92px; right: 2%; top: 8%; }
 
 /* ---------- проблема ---------- */
 /* тёмно-синяя полоса во всю ширину: заголовок по центру, цифры в ряд */
@@ -385,34 +382,18 @@ sup a:hover { text-decoration: underline; }
 .deco { position: relative; margin: 0; pointer-events: none; }
 .deco::before { content: ""; position: absolute; left: 50%; bottom: 4%; width: 74%; aspect-ratio: 1; translate: -50% 0; border-radius: 999px; background: var(--c, #D7E3F4); }
 .deco img { position: relative; display: block; width: 100%; height: auto; }
-.deco--cheer { --c: #E4E0F3; width: 170px; margin-top: 10px; }
-.deco--ok { --c: #DCEFE4; width: 132px; margin-top: 6px; }
-.deco--idea { --c: #D7E3F4; position: absolute; left: 0; bottom: 0; width: 170px; }
 /* финал: двое стоят на нижнем краю синей полосы по бокам */
 .final__card { min-height: 220px; justify-content: center; }
 .deco--phone, .deco--wave { --c: #3E7BD1; position: absolute; bottom: calc(-1 * clamp(48px, 6vw, 88px)); width: 190px; }
 .deco--phone { left: 0; }
 .deco--wave { right: 0; width: 210px; }
 @media (min-width: 961px) and (max-height: 790px) {
-  .deco--cheer { width: 130px; margin-top: 4px; }
-  .deco--ok { width: 104px; }
-  .deco--idea { width: 140px; }
   .deco--phone { width: 160px; }
   .deco--wave { width: 176px; }
-}
-@media (max-width: 1100px) {
-  .deco--idea { display: none; }
 }
 @media (max-width: 960px) {
   .deco--phone, .deco--wave { display: none; }
   .final__card { min-height: 0; }
-}
-@media (max-width: 760px) {
-  .deco--ok { display: none; }
-  .deco--cheer { width: 130px; }
-}
-@media (max-width: 560px) and (max-height: 790px) {
-  .deco--cheer { display: none; }
 }
 
 /* ---------- точки под рядами, которые листаются вбок ---------- */
@@ -529,7 +510,6 @@ sup a:hover { text-decoration: underline; }
   .proof { gap: 8px; padding-top: 12px; font-size: 14px; }
   .proof__icon { width: 28px; height: 28px; border-radius: 8px; }
   .proof__icon svg { width: 16px; height: 16px; }
-  .hero__loop { width: 70px; height: 70px; }
 
   .problem, .how, .people, .pricing, .faq, .rewards { grid-template-columns: 1fr; gap: 22px; }
   .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -665,7 +645,7 @@ sup a:hover { text-decoration: underline; }
   .phoneshot { --reserve: 350px; }
   .trio { --reserve: 440px; }
   .panel { padding: 18px; gap: 14px; }
-  .panel .btn--dark { display: none; }
+  .panel .btn--line { display: none; }
   .rules li { font-size: 13.5px; }
   .rewards__copy .btn { display: none; }
   .tile { width: clamp(106px, 30vw, 160px); }
@@ -727,11 +707,9 @@ sup a:hover { text-decoration: underline; }
   .hero__actions { animation-delay: .16s; }
   .proof { animation: rise .55s var(--ease-out) .24s both; }
   .shape--a { animation: shape-in .7s var(--ease-out) .1s both; }
-  .shape--b { animation: shape-in .7s var(--ease-out) .16s both; }
   .hero__phone { animation: card-in .6s var(--ease-out) .2s both; }
   /* карточки появляются по очереди и потом медленно плавают вверх-вниз */
   .hcard--points { animation: card-in .6s var(--ease-out) .36s both, float 6s ease-in-out 1s infinite alternate; }
-  .hcard--areas { animation: card-in .6s var(--ease-out) .46s both, float 7s ease-in-out 1.2s infinite alternate-reverse; }
   .hcard--tile { animation: card-in .6s var(--ease-out) .56s both, float 5.5s ease-in-out 1.4s infinite alternate; }
   .doodle path { stroke-dasharray: 400; stroke-dashoffset: 0; animation: draw .9s ease-out .5s both; }
 
@@ -739,7 +717,7 @@ sup a:hover { text-decoration: underline; }
   /* плитки наград и иллюстрации слегка покачиваются под курсором */
   @media (hover: hover) {
     .btn--primary:hover { transform: translateY(-2px); }
-    .btn--dark:hover { transform: translateY(-2px); }
+    .btn--line:hover { transform: translateY(-2px); }
     .store:hover { transform: translateY(-2px); }
     .tile { transition: transform .35s var(--ease-out), box-shadow .35s ease; }
     .tile--l:hover { transform: rotate(-4deg) translateY(0) scale(1.04); z-index: 3; }
@@ -908,4 +886,76 @@ sup a:hover { text-decoration: underline; }
 @media (max-width: 560px) {
   .header__bar { padding-left: 14px; }
   .store { padding: 0 16px 0 12px; }
+}
+
+/* ================= версия youtube, разбор визуала 10.12 ================= */
+/* телефоны везде одного вида: белая рамка, тонкая тень, без наклона */
+.hero__phone { padding: 8px; border-radius: 40px; background: var(--card); rotate: 0deg; box-shadow: var(--shadow-lg); }
+.hero__video { border-radius: 32px; }
+.trio__phone--l, .trio__phone--r { rotate: 0deg; }
+.trio__phone { box-shadow: 0 0 0 7px var(--card), var(--shadow-lg); }
+.trio__phone--c { box-shadow: 0 0 0 8px var(--card), var(--shadow-lg); }
+@media (max-width: 560px) and (max-height: 790px) {
+  .hero__phone { padding: 6px; border-radius: 30px; }
+  .hero__video { border-radius: 24px; }
+}
+
+/* первый экран: за телефоном одна синяя фигура, две карточки по бокам почти не заходят на экран */
+.hcard--points { left: 0; top: 12%; width: min(36%, 200px); rotate: 0deg; }
+.hcard--tile { right: 0; top: auto; bottom: 14%; width: min(28%, 160px); rotate: 0deg; }
+
+/* награды: три плитки в ряд, без наклона и нахлёста */
+.tiles { gap: 14px; padding-block: 8px; }
+.tile, .tile--l, .tile--c, .tile--r { flex: 0 1 210px; width: auto; min-width: 0; margin: 0; transform: none; }
+.tiles .tile.rv { transform: translate3d(0, 20px, 0); }
+.tiles .tile.rv.in { transform: none; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tiles .tile:hover, .tiles .tile.rv.in:hover { transform: translateY(-4px); }
+}
+@media (max-width: 960px) { .tiles { gap: 10px; } }
+
+/* все заголовки по левому краю, как в первом экране */
+.problem, .problem__head, .stakes { align-items: flex-start; text-align: left; }
+.section--dark .stat { align-items: flex-start; }
+.section--dark .stat:first-child { padding-left: 0; }
+.people { align-items: stretch; }
+.people__copy { align-items: flex-start; max-width: none; text-align: left; }
+.people__copy .lead { text-wrap: pretty; }
+.people__list { max-width: none; }
+.faq { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start; gap: clamp(28px, 4vw, 64px); }
+.faq__head { align-items: flex-start; text-align: left; }
+.qa { max-width: none; }
+.final__card { align-items: flex-start; text-align: left; }
+.final__copy { align-items: flex-start; }
+.final__spark { left: -6px; top: -60px; }
+.tiles__spark { top: -40px; right: -14px; }
+.deco--phone { left: auto; right: 230px; }
+@media (min-width: 961px) { .final__copy, .final .stores { max-width: calc(100% - 450px); } }
+@media (max-width: 960px) {
+  .faq { grid-template-columns: 1fr; gap: 18px; }
+  .final__spark { left: auto; right: 2%; top: -30px; }
+}
+
+/* на синей полосе кнопки магазинов белые: главная кнопка там белая, на светлом фоне синяя */
+.store { background: var(--card); color: var(--ink); }
+
+/* тарифы на ПК: заголовок и переключатель строкой сверху, три карточки во всю ширину */
+@media (min-width: 961px) {
+  .pricing { grid-template-columns: 1fr; gap: clamp(18px, 2.4vw, 30px); }
+  .pricing__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px 32px; }
+  .pricing__head .h2, .pricing__head .lead { grid-column: 1; }
+  .pricing__head .billing { grid-column: 2; grid-row: 1 / span 2; align-self: end; }
+  .plans { gap: 18px; }
+  .plan__who, .plan__note { min-height: 0; }
+  .plan__note { font-size: 14px; }
+  .billing button { padding: 0 16px; gap: 8px; font-size: 15px; }
+  .save__long { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .save__short { display: none; }
+}
+
+/* на телефоне подзаголовок шагов не нужен: под шагами и так текст выбранного шага */
+@media (max-width: 960px) { .how__lead { display: none; } }
+/* подвал на телефоне: разделы сеткой два на два, без одинокого слова на второй строке */
+@media (max-width: 560px) {
+  .footer__nav { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 6px 28px; }
 }
