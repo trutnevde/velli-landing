@@ -984,3 +984,16 @@ sup a:hover { text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) {
   .ring__fill, .ring .ring__mask { transition: none; }
 }
+
+/* 10.12: блок проблемы компактнее (Денис: «слишком гигантский»). Кольцо меньше и стоит слева от подписи,
+   карточки втрое ниже. На планшете три строки одна под другой, на телефоне как было. */
+@media (min-width: 961px) {
+  .stats--rings { --ring: clamp(84px, 7vw, 100px); gap: 14px; }
+  .section--dark .stats--rings .stat { flex-direction: row; align-items: center; gap: 18px; padding: 16px 20px; text-align: left; }
+  .section--dark .stats--rings .stat__text { max-width: none; text-align: left; font-size: 15px; line-height: 1.45; }
+}
+@media (min-width: 561px) and (max-width: 960px) {
+  .stats--rings { --ring: 76px; grid-template-columns: 1fr; gap: 8px; max-width: 560px; }
+  .section--dark .stats--rings .stat { flex-direction: row; align-items: center; gap: 16px; padding: 12px 18px; text-align: left; }
+  .section--dark .stats--rings .stat__text { max-width: none; text-align: left; }
+}
