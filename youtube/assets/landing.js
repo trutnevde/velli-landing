@@ -108,8 +108,8 @@
       card.querySelector('[data-price]').textContent = money(v);
       card.querySelector('[data-per]').textContent = billing === 'year' ? '/год' : '/мес';
       card.querySelector('[data-note]').textContent = billing === 'year'
-        ? 'Выходит ' + money(p.year / 12) + ' в месяц, оплата раз в год.'
-        : 'Оплата каждый месяц. Отменить можно в любой момент.';
+        ? 'Это ' + money(p.year / 12) + ' в месяц'
+        : 'Отмена в любой момент';
       card.querySelector('[data-buy]').textContent = 'Купить за ' + money(v);
       var short = card.querySelector('[data-note-short]');
       if (short) short.textContent = billing === 'year' ? 'Это ' + money(p.year / 12) + ' в месяц' : 'Отмена в любой момент';
@@ -486,23 +486,6 @@
     if (a && box) box.open = true;
   });
 
-  /* ---------- состав тарифа: на ПК всегда открыт, на телефоне свёрнут ---------- */
-  var mqPlans = window.matchMedia('(max-width: 760px)');
-  var incl = document.querySelectorAll('details.incl');
-  function syncIncl() {
-    Array.prototype.forEach.call(incl, function (d) { d.open = true; }); // версия youtube: состав виден и на телефоне
-  }
-  Array.prototype.forEach.call(incl, function (d) {
-    d.addEventListener('toggle', function () {
-      if (mqPlans.matches && d.open) track('plan_details_open', { plan: d.closest('.plan').getAttribute('data-plan'), billing: billing });
-    });
-  });
-  var inclNarrow = mqPlans.matches;
-  syncIncl();
-  function onPlansMq() { if (mqPlans.matches !== inclNarrow) { inclNarrow = mqPlans.matches; syncIncl(); } }
-  if (mqPlans.addEventListener) mqPlans.addEventListener('change', onPlansMq);
-  else if (mqPlans.addListener) mqPlans.addListener(onPlansMq);
-  window.addEventListener('resize', onPlansMq);
 
   renderPrices();
   if (window.location.hash !== '#test-log') track('view', {});
