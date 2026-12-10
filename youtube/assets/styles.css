@@ -52,7 +52,7 @@ ul, ol { padding: 0; list-style: none; }
 img, svg, video { display: block; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
-:focus-visible { outline: 3px solid #8FB4EA; outline-offset: 2px; border-radius: 8px; }
+:focus-visible { outline: 3px solid #8FB4EA; outline-offset: 2px; }
 [hidden] { display: none !important; }
 
 .wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
@@ -896,3 +896,16 @@ sup a:hover { text-decoration: underline; }
   .save__short { display: inline; }
 }
 @media (max-width: 1023px) { .billing button { padding: 0 10px; font-size: 14px; } }
+
+/* версия youtube: всё, на что нажимают, — пилюли, как кнопка «Цифры по сферам жизни» */
+.btn, .header__cta, .store, .header__bar, .nav a, .header__burger,
+.dlg input[type="email"], .dlg__ask input, .dlg__choice,
+.proof__icon, .dlg__icon { border-radius: 999px; }
+.header__bar { padding-left: 18px; }
+.store { padding: 0 22px 0 16px; }
+.dlg input[type="email"], .dlg__ask input { padding: 0 18px; }
+.dlg__choice { padding: 12px 20px; }
+@media (max-width: 560px) {
+  .header__bar { padding-left: 14px; }
+  .store { padding: 0 16px 0 12px; }
+}
