@@ -468,13 +468,15 @@
           // после появления убираем служебные классы, чтобы не мешали наведению и переходам
           setTimeout(function () { it.classList.remove('rv', 'in'); it.style.removeProperty('--i'); }, 650 + Math.min(i, 6) * 60);
         });
-        if (en.target.classList.contains('stats')) countUp(en.target);
+        if (en.target.classList.contains('stats')) { countUp(en.target); en.target.classList.remove('rings-wait'); }
       });
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0.15 });
     Array.prototype.forEach.call(document.querySelectorAll('[data-reveal], [data-reveal-self]'), function (el) {
       var r = el.getBoundingClientRect();
       if (r.top < window.innerHeight && r.bottom > 0) return;
       revealItems(el).forEach(function (it, i) { it.classList.add('rv'); it.style.setProperty('--i', String(Math.min(i, 6))); });
+      // кольца в блоке проблемы пустые, пока блок не появится, потом заполняются
+      if (el.classList.contains('stats--rings')) el.classList.add('rings-wait');
       revealIO.observe(el);
     });
   }
