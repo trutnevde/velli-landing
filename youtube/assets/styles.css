@@ -941,12 +941,13 @@ sup a:hover { text-decoration: underline; }
 }
 
 /* ===== версия youtube, 10.12: блок проблемы ярче. Всё по центру, цифры в цветных кольцах,
-   кольца заполняются, когда блок появляется на экране. Цвета из приложения (сферы жизни). ===== */
+   кольца заполняются, когда блок появляется на экране. Цвета точно из приложения (цвета сфер в lms-app/src/backend/seed):
+   Здоровье #16A06A, Семья #E0558A, Работа #7C5CE0, Развитие #2470C2, Деньги #D9681F. Карточки одного цвета, без оттенка. ===== */
 .problem__head { position: relative; }
 .section--dark .doodle { stroke: #F2B33D; }
 .problem__spark { width: 50px; height: 50px; right: -50px; top: -28px; transform: rotate(12deg); }
 .stats--rings { --ring: clamp(96px, min(11vw, 19svh), 160px); gap: 16px; }
-.section--dark .stats--rings .stat { align-items: center; gap: 14px; padding: 24px 20px 22px; border: 1px solid color-mix(in srgb, var(--c) 26%, transparent); border-radius: 22px; background: color-mix(in srgb, var(--c) 9%, rgba(255, 255, 255, .03)); }
+.section--dark .stats--rings .stat { align-items: center; gap: 14px; padding: 24px 20px 22px; border: 1px solid rgba(255, 255, 255, .09); border-radius: 22px; background: rgba(255, 255, 255, .045); }
 .ring { position: relative; display: grid; place-items: center; flex: none; width: var(--ring); height: var(--ring); }
 .ring svg { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; overflow: visible; }
 .ring circle { fill: none; stroke-width: 9; }
