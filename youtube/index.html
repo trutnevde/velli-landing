@@ -95,8 +95,10 @@
         <p class="stat__text">дней (медиана) нужно, чтобы привычка стала автоматической.<sup><a href="#src-2" aria-label="Источник 2">2</a></sup></p>
       </div>
     </div>
-    <div class="stakes" data-reveal>
-      <p class="stakes__title">Цифры по сферам жизни</p>
+    <div class="stakes" data-reveal data-stakes>
+      <button class="stakes__toggle" type="button" aria-expanded="false" aria-controls="stakes-body">Цифры по сферам жизни<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="stakes__body" id="stakes-body" inert>
+      <div class="stakes__inner">
       <ul class="stakes__list">
         <li><span class="stakes__area">Психика</span><b class="stakes__num">322 млн</b><span class="stakes__text">человек в мире живут с депрессией<sup><a href="#src-5" aria-label="Источник 5">5</a></sup></span></li>
         <li><span class="stakes__area">Здоровье</span><b class="stakes__num">+42%</b><span class="stakes__text">первичной заболеваемости ожирением в России за 4 года<sup><a href="#src-6" aria-label="Источник 6">6</a></sup></span></li>
@@ -104,6 +106,8 @@
         <li><span class="stakes__area">Карьера</span><b class="stakes__num">70%</b><span class="stakes__text">работников за год сталкивались с выгоранием<sup><a href="#src-8" aria-label="Источник 8">8</a></sup></span></li>
         <li><span class="stakes__area">Семья</span><b class="stakes__num">97%</b><span class="stakes__text">детей 7–13 лет пользуются гаджетами<sup><a href="#src-9" aria-label="Источник 9">9</a></sup></span></li>
       </ul>
+      </div>
+      </div>
     </div>
   </div>
 </section>
@@ -202,7 +206,7 @@
       <h2 class="h2" id="pricing-title">Весь Belvi от 333 ₽ в месяц</h2>
       <p class="lead">В каждом тарифе всё приложение, тарифы отличаются только числом людей. Отменить можно в любой момент.</p>
       <div class="billing" role="group" aria-label="Период оплаты"><span class="billing__pill" aria-hidden="true"></span>
-        <button type="button" data-billing="year" aria-pressed="true">За год <span class="save">Выгода от 50%</span></button>
+        <button type="button" data-billing="year" aria-pressed="true">За год <span class="save"><span class="save__long">Выгода от 50%</span><span class="save__short" aria-hidden="true">−50%</span></span></button>
         <button type="button" data-billing="month" aria-pressed="false">Помесячно</button>
       </div>
       <figure class="deco deco--ok" aria-hidden="true"><img src="../assets/media/deco-ok.webp" alt="" width="328" height="360" loading="lazy" decoding="async"></figure>

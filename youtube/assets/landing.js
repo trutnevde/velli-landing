@@ -479,6 +479,19 @@
     });
   }
 
+  /* ---------- версия youtube: цифры по сферам жизни раскрываются по кнопке ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-stakes]'), function (box) {
+    var btn = box.querySelector('.stakes__toggle');
+    var body = box.querySelector('.stakes__body');
+    btn.addEventListener('click', function () {
+      var open = !box.classList.contains('is-open');
+      box.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) body.removeAttribute('inert'); else body.setAttribute('inert', '');
+      if (open) track('stakes_open', {});
+    });
+  });
+
   /* ---------- версия youtube: сноски свёрнуты в подвале, ссылка на сноску их раскрывает ---------- */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#src-"]');
