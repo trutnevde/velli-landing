@@ -5,7 +5,6 @@
 @font-face { font-family: "Onest"; src: url("fonts/onest-latin-ext.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113; }
 @font-face { font-family: "Onest"; src: url("fonts/onest-cyrillic.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 
-
 :root {
   --bg: #F5F6F8;
   --card: #FFFFFF;
@@ -59,7 +58,6 @@ button { font: inherit; color: inherit; }
 
 /* фон страницы ровный, без пятен (Денис 26.11) */
 
-
 /* 1 блок = 1 экран: блок целиком помещается в экран под шапкой, чтобы его не приходилось прокручивать.
    Блоки не растягиваются на весь экран, между ними обычные отступы, как в макете. */
 .section { padding-block: clamp(32px, 4.4vw, 64px); }
@@ -105,9 +103,6 @@ sup a:hover { text-decoration: underline; }
 .play-link:hover .play-link__icon { transform: scale(1.08); }
 
 /* ---------- рисованные штрихи и фигуры ---------- */
-.doodle { position: absolute; fill: none; stroke: var(--blue); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-.doodle--loop { stroke: var(--yellow); stroke-width: 4.5; }
-.doodle--swoosh { position: static; width: min(220px, 60%); height: 22px; margin: -6px 0 2px -4px; }
 .shape { position: absolute; pointer-events: none; }
 
 /* ---------- шапка ---------- */
@@ -144,15 +139,12 @@ sup a:hover { text-decoration: underline; }
 .hero { overflow: clip; }
 .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: clamp(24px, 3.6vw, 56px); padding-block: clamp(20px, 2.6vw, 36px) clamp(32px, 4.4vw, 56px); }
 .hero__copy { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
-.hero__spark { width: 54px; height: 54px; top: -46px; left: clamp(150px, 38%, 290px); transform: rotate(8deg); }
 .hero h1 { font-size: clamp(44px, 5.2vw, 76px); font-weight: 700; line-height: 1; letter-spacing: -.025em; max-width: 9em; text-wrap: balance; }
 .hero__lead { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: var(--muted); max-width: 27em; text-wrap: pretty; }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin-top: 4px; }
 /* версия youtube: под кнопками два честных доказательства */
 .proof { display: flex; flex-direction: column; gap: 10px; margin: 4px 0 0; padding: 16px 0 0; list-style: none; border-top: 1px solid rgba(23, 32, 54, .1); font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--ink-2); }
 .proof li { display: flex; align-items: center; gap: 12px; }
-.proof__icon { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 10px; background: var(--blue-50); color: var(--blue-600); }
-.proof__icon svg { width: 18px; height: 18px; }
 .proof sup a { color: var(--blue-600); text-decoration: none; font-weight: 600; }
 .hero__visual { position: relative; height: min(580px, calc(100svh - var(--header-h) - 110px)); min-height: 360px; }
 .shape--a { right: 6%; top: 3%; width: 50%; height: 62%; background: var(--blue); clip-path: polygon(22% 0, 100% 6%, 86% 100%, 0 82%); }
@@ -172,7 +164,6 @@ sup a:hover { text-decoration: underline; }
 }
 .section--dark .h2 { color: #fff; }
 .section--dark .lead { color: rgba(255, 255, 255, .72); }
-.section--dark .doodle { stroke: #78A8F0; }
 .section--dark sup a { color: #A5C6F8; }
 .problem { display: flex; flex-direction: column; align-items: center; gap: clamp(28px, 4vw, 52px); text-align: center; }
 .problem__head { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 760px; }
@@ -232,7 +223,6 @@ sup a:hover { text-decoration: underline; }
   border-radius: 28px;
   background: var(--panel);
 }
-.panel__spark { width: 56px; height: 56px; right: 3%; top: -26px; transform: rotate(18deg); }
 .panel__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .panel__copy .lead { color: var(--ink-2); }
 .rules { display: flex; flex-direction: column; gap: 10px; margin: 2px 0 6px; }
@@ -256,7 +246,6 @@ sup a:hover { text-decoration: underline; }
 .tile--l { transform: rotate(-8deg) translateY(10px); z-index: 1; }
 .tile--c { transform: translateY(-14px); z-index: 2; }
 .tile--r { transform: rotate(7deg) translateY(12px); z-index: 1; }
-.tiles__spark { width: 50px; height: 50px; right: 6%; top: -8px; transform: rotate(14deg); }
 .how, .pricing { position: relative; isolation: isolate; }
 
 /* ---------- для кого ---------- */
@@ -299,7 +288,6 @@ sup a:hover { text-decoration: underline; }
 .billing.has-pill .billing__pill { display: block; position: absolute; top: 4px; bottom: 4px; left: 0; width: var(--w, 0); transform: translateX(var(--x, 0)); border-radius: 999px; background: var(--card); box-shadow: 0 1px 3px rgba(23, 32, 54, .16); }
 .billing.is-ready .billing__pill { transition: transform .3s cubic-bezier(.3, .8, .2, 1), width .3s cubic-bezier(.3, .8, .2, 1); }
 .billing.has-pill button[aria-pressed="true"] { background: transparent; box-shadow: none; }
-.save { padding: 2px 8px; border-radius: 999px; background: var(--green-50); color: var(--green-ink); font-size: 12.5px; font-weight: 700; }
 .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .plan { display: flex; flex-direction: column; gap: 14px; padding: 22px; border-radius: var(--radius); background: var(--card); border: 1.5px solid var(--line); }
 .plan__name { font-size: 20px; font-weight: 700; }
@@ -341,8 +329,6 @@ sup a:hover { text-decoration: underline; }
     var(--blue);
 }
 .final__card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center; }
-.final__spark { width: 56px; height: 56px; left: calc(50% - 300px); top: -26px; transform: rotate(-12deg); }
-.final .doodle { stroke: rgba(255, 255, 255, .8); }
 .final .h2 { color: #fff; font-size: clamp(34px, 4.2vw, 58px); }
 .final__copy { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .final__copy p { font-size: clamp(16px, 1.4vw, 19px); color: rgba(255, 255, 255, .86); max-width: 26em; text-wrap: balance; }
@@ -505,11 +491,8 @@ sup a:hover { text-decoration: underline; }
 
   .hero__grid { display: flex; flex-direction: column; align-items: stretch; gap: 22px; padding-block: 24px 32px; }
   .hero__copy { gap: 14px; }
-  .hero__spark { top: -22px; left: auto; right: 4%; width: 40px; height: 40px; }
   .hero__visual { height: clamp(340px, 76vw, 440px); min-height: 0; }
   .proof { gap: 8px; padding-top: 12px; font-size: 14px; }
-  .proof__icon { width: 28px; height: 28px; border-radius: 8px; }
-  .proof__icon svg { width: 16px; height: 16px; }
 
   .problem, .how, .people, .pricing, .faq, .rewards { grid-template-columns: 1fr; gap: 22px; }
   .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -519,7 +502,6 @@ sup a:hover { text-decoration: underline; }
   .stat__text { font-size: 13.5px; }
   .how__head, .pricing__head, .faq__head { padding-bottom: 0; }
   .panel { grid-template-columns: 1fr; gap: 20px; padding: 24px; }
-  .panel__spark { top: -20px; width: 44px; height: 44px; }
 
   /* ряды листаются вбок, под ними точки */
   [data-carousel] {
@@ -547,7 +529,6 @@ sup a:hover { text-decoration: underline; }
   .tile { width: clamp(112px, 31vw, 190px); margin: 0 -4px; }
 
   .final__card { gap: 20px; }
-  .final__spark { left: 6%; }
   /* как работает на телефоне: шаги в ряд, под ними текст выбранного шага и крупная запись */
   .how { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
   .how__media { order: 0; }
@@ -602,7 +583,6 @@ sup a:hover { text-decoration: underline; }
   .h2 { font-size: 30px; }
   .lead { font-size: 15.5px; }
   .section { padding-block: clamp(18px, 4svh, 36px); }
-  .doodle--swoosh { margin-top: -8px; }
   .stats { grid-template-columns: 1fr; gap: 0; }
   .stat { flex-direction: row; align-items: baseline; gap: 14px; padding: 12px 0; border-left: 0; border-top: 1.5px solid var(--line-2); }
   .stat:first-child { border-top: 0; }
@@ -671,7 +651,6 @@ sup a:hover { text-decoration: underline; }
 @media (max-width: 560px) and (max-height: 700px) {
   .hero h1 { font-size: 32px; }
   .hero__visual { height: 212px; }
-  .doodle--swoosh { display: none; }
   .problem__head .lead { display: none; }
   .people__copy .lead { font-size: 13.5px; }
   .plan { padding: 8px 12px; }
@@ -711,8 +690,6 @@ sup a:hover { text-decoration: underline; }
   /* карточки появляются по очереди и потом медленно плавают вверх-вниз */
   .hcard--points { animation: card-in .6s var(--ease-out) .36s both, float 6s ease-in-out 1s infinite alternate; }
   .hcard--tile { animation: card-in .6s var(--ease-out) .56s both, float 5.5s ease-in-out 1.4s infinite alternate; }
-  .doodle path { stroke-dasharray: 400; stroke-dashoffset: 0; animation: draw .9s ease-out .5s both; }
-
 
   /* плитки наград и иллюстрации слегка покачиваются под курсором */
   @media (hover: hover) {
@@ -747,7 +724,6 @@ sup a:hover { text-decoration: underline; }
 @keyframes float { to { transform: translate3d(0, -10px, 0); } }
 @keyframes card-in { from { opacity: 0; transform: translate3d(0, 36px, 0); } }
 @keyframes tile-in { from { opacity: 0; transform: rotate(0deg) translate3d(20px, 30px, 0); } }
-@keyframes draw { from { stroke-dashoffset: 400; } }
 @keyframes fade-down { from { opacity: 0; transform: translate3d(0, -6px, 0); } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -866,19 +842,16 @@ sup a:hover { text-decoration: underline; }
   .qa { padding: 0 16px; border-radius: 18px; }
 }
 
-/* версия youtube: в узкой колонке тарифов бейдж короткий, чтобы переключатель влез */
-.save__short { display: none; }
+/* версия youtube: в узкой колонке тарифов кнопки переключателя уже */
 @media (max-width: 1279px) {
   .billing button { padding: 0 12px; gap: 6px; }
-  .save__long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .save__short { display: inline; }
 }
 @media (max-width: 1023px) { .billing button { padding: 0 10px; font-size: 14px; } }
 
 /* версия youtube: всё, на что нажимают, — пилюли, как кнопка «Цифры по сферам жизни» */
 .btn, .header__cta, .store, .header__bar, .nav a, .header__burger,
 .dlg input[type="email"], .dlg__ask input, .dlg__choice,
-.proof__icon, .dlg__icon { border-radius: 999px; }
+.dlg__icon { border-radius: 999px; }
 .header__bar { padding-left: 18px; }
 .store { padding: 0 22px 0 16px; }
 .dlg input[type="email"], .dlg__ask input { padding: 0 18px; }
@@ -914,8 +887,6 @@ sup a:hover { text-decoration: underline; }
 }
 @media (max-width: 960px) { .tiles { gap: 10px; } }
 
-.tiles__spark { top: -40px; right: -14px; }
-
 /* на синей полосе кнопки магазинов белые: главная кнопка там белая, на светлом фоне синяя */
 .store { background: var(--card); color: var(--ink); }
 
@@ -929,8 +900,6 @@ sup a:hover { text-decoration: underline; }
   .plan__who, .plan__note { min-height: 0; }
   .plan__note { font-size: 14px; }
   .billing button { padding: 0 16px; gap: 8px; font-size: 15px; }
-  .save__long { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
-  .save__short { display: none; }
 }
 
 /* на телефоне подзаголовок шагов не нужен: под шагами и так текст выбранного шага */
@@ -940,60 +909,3 @@ sup a:hover { text-decoration: underline; }
   .footer__nav { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 6px 28px; }
 }
 
-/* ===== версия youtube, 10.12: блок проблемы ярче. Всё по центру, цифры в цветных кольцах,
-   кольца заполняются, когда блок появляется на экране. Цвета точно из приложения (цвета сфер в lms-app/src/backend/seed):
-   Здоровье #16A06A, Семья #E0558A, Работа #7C5CE0, Развитие #2470C2, Деньги #D9681F. Карточки одного цвета, без оттенка. ===== */
-.problem__head { position: relative; }
-.section--dark .doodle { stroke: #F2B33D; }
-.problem__spark { width: 50px; height: 50px; right: -50px; top: -28px; transform: rotate(12deg); }
-.stats--rings { --ring: clamp(96px, min(11vw, 19svh), 160px); gap: 16px; }
-.section--dark .stats--rings .stat { align-items: center; gap: 14px; padding: 24px 20px 22px; border: 1px solid rgba(255, 255, 255, .09); border-radius: 22px; background: rgba(255, 255, 255, .045); }
-.ring { position: relative; display: grid; place-items: center; flex: none; width: var(--ring); height: var(--ring); }
-.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; overflow: visible; }
-.ring circle { fill: none; stroke-width: 9; }
-.ring__track { stroke: rgba(255, 255, 255, .1); }
-.ring__fill { stroke: var(--c); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: var(--off); transition: stroke-dashoffset 1.2s cubic-bezier(.25, .8, .25, 1) var(--d, 0s); }
-.stat--days .ring__track, .ring .ring__days { stroke-dasharray: 7 3; }
-.ring .ring__days { stroke: var(--c); }
-.ring .ring__mask { stroke: #fff; stroke-width: 24; stroke-dasharray: 100; stroke-dashoffset: var(--off); transition: stroke-dashoffset 1.2s cubic-bezier(.25, .8, .25, 1) var(--d, 0s); }
-.rings-wait .ring__fill, .rings-wait .ring .ring__mask { stroke-dashoffset: 100; }
-.section--dark .stats--rings .stat__num { position: relative; font-size: calc(var(--ring) * .23); font-variant-numeric: normal; letter-spacing: -.02em; }
-.section--dark .stats--rings .stat--days .stat__num { font-size: calc(var(--ring) * .2); }
-.final__spark { top: -52px; }
-.section--dark .stats--rings .stat__text { max-width: 16em; text-align: center; }
-/* пять фактов по сферам: у каждой сферы свой цвет, как в приложении */
-.stakes__area { display: inline-flex; align-items: center; gap: 6px; }
-.stakes__area::before { content: ""; width: 8px; height: 8px; border-radius: 99px; background: var(--c, #fff); }
-.stakes__num { color: var(--c, #fff); }
-@media (max-width: 560px) {
-  .stats--rings { --ring: 68px; gap: 8px; }
-  .section--dark .stats--rings .stat { flex-direction: row; gap: 14px; padding: 10px 14px; border-radius: 18px; text-align: left; }
-  .section--dark .stats--rings .stat__num { min-width: 0; font-size: 17px; }
-  .section--dark .stats--rings .stat--days .stat__num { font-size: 15px; }
-  .final__spark { top: -26px; }
-  .section--dark .stats--rings .stat__text { max-width: none; text-align: left; font-size: 13.5px; }
-  .problem__spark { right: 0; top: -36px; width: 40px; height: 40px; }
-}
-@media (max-width: 560px) and (max-height: 700px) {
-  .stats--rings { --ring: 58px; gap: 6px; }
-  .section--dark .stats--rings .stat { padding: 7px 12px; }
-  .section--dark .stats--rings .stat__num { font-size: 15px; }
-  .section--dark .stats--rings .stat--days .stat__num { font-size: 13.5px; }
-  .section--dark .stats--rings .stat__text { font-size: 13px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ring__fill, .ring .ring__mask { transition: none; }
-}
-
-/* 10.12: блок проблемы компактнее (Денис: «слишком гигантский»). Кольцо меньше и стоит слева от подписи,
-   карточки втрое ниже. На планшете три строки одна под другой, на телефоне как было. */
-@media (min-width: 961px) {
-  .stats--rings { --ring: clamp(84px, 7vw, 100px); gap: 14px; }
-  .section--dark .stats--rings .stat { flex-direction: row; align-items: center; gap: 18px; padding: 16px 20px; text-align: left; }
-  .section--dark .stats--rings .stat__text { max-width: none; text-align: left; font-size: 15px; line-height: 1.45; }
-}
-@media (min-width: 561px) and (max-width: 960px) {
-  .stats--rings { --ring: 76px; grid-template-columns: 1fr; gap: 8px; max-width: 560px; }
-  .section--dark .stats--rings .stat { flex-direction: row; align-items: center; gap: 16px; padding: 12px 18px; text-align: left; }
-  .section--dark .stats--rings .stat__text { max-width: none; text-align: left; }
-}

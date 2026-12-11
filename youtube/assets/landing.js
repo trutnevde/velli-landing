@@ -441,22 +441,6 @@
   /* ---------- появление блоков при прокрутке ----------
      data-reveal: дети блока появляются по очереди, data-reveal-self: сам элемент.
      То, что уже на экране при загрузке, не прячем, чтобы ничего не мигало. */
-  function countUp(box) {
-    Array.prototype.forEach.call(box.querySelectorAll('.stat__num'), function (el) {
-      var final = el.textContent;
-      if (!/\d/.test(final)) return;
-      el.style.minWidth = el.getBoundingClientRect().width + 'px';
-      var t0 = null;
-      function frame(now) {
-        if (t0 === null) t0 = now;
-        var k = Math.min(1, (now - t0) / 1000);
-        var e = 1 - Math.pow(1 - k, 3);
-        el.textContent = k < 1 ? final.replace(/\d+/g, function (n) { return String(Math.round(+n * e)); }) : final;
-        if (k < 1) window.requestAnimationFrame(frame);
-      }
-      window.requestAnimationFrame(frame);
-    });
-  }
   if (!reduceMotion && 'IntersectionObserver' in window) {
     var revealItems = function (el) { return el.hasAttribute('data-reveal-self') ? [el] : Array.prototype.slice.call(el.children); };
     var revealIO = new IntersectionObserver(function (entries) {
@@ -468,15 +452,12 @@
           // после появления убираем служебные классы, чтобы не мешали наведению и переходам
           setTimeout(function () { it.classList.remove('rv', 'in'); it.style.removeProperty('--i'); }, 650 + Math.min(i, 6) * 60);
         });
-        if (en.target.classList.contains('stats')) { countUp(en.target); en.target.classList.remove('rings-wait'); }
       });
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0.15 });
     Array.prototype.forEach.call(document.querySelectorAll('[data-reveal], [data-reveal-self]'), function (el) {
       var r = el.getBoundingClientRect();
       if (r.top < window.innerHeight && r.bottom > 0) return;
       revealItems(el).forEach(function (it, i) { it.classList.add('rv'); it.style.setProperty('--i', String(Math.min(i, 6))); });
-      // кольца в блоке проблемы пустые, пока блок не появится, потом заполняются
-      if (el.classList.contains('stats--rings')) el.classList.add('rings-wait');
       revealIO.observe(el);
     });
   }
