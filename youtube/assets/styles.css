@@ -958,10 +958,10 @@ sup a:hover { text-decoration: underline; }
 .plan__note s, .plan__short s { color: var(--faint); text-decoration-thickness: 1.5px; }
 .plan__note b, .plan__short b { color: var(--ink); font-weight: 700; }
 
-/* правила баллов простым списком без номеров: строки обычного веса, между ними тонкие линии */
-.panel .rules { gap: 0; margin: 0 0 4px; }
-.panel .rules li { display: block; padding: 9px 0; border-top: 1px solid rgba(23, 32, 54, .12); font-weight: 500; color: var(--ink); text-wrap: pretty; }
-.panel .rules li:last-child { border-bottom: 1px solid rgba(23, 32, 54, .12); }
+/* правила баллов списком: у каждого пункта синий шарик в белом ободке */
+.panel .rules { gap: 12px; margin: 2px 0 8px; }
+.panel .rules li { display: flex; align-items: flex-start; gap: 14px; font-weight: 500; color: var(--ink); text-wrap: pretty; }
+.panel .rules li::before { content: ""; flex: none; width: 10px; height: 10px; margin: .42em 0 0 3px; border-radius: 999px; background: var(--blue); box-shadow: 0 0 0 3px var(--card), 0 2px 6px 3px rgba(35, 102, 196, .18); }
 
 /* экраны в блоке баллов: телефон под курсором выходит на первый план */
 .trio__phone { transition: scale .3s var(--ease-out); }
@@ -1001,3 +1001,13 @@ sup a:hover { text-decoration: underline; }
 .header__bar { padding: 0 22px 0 36px; }
 @media (max-width: 960px) { .header__bar { padding: 0 14px 0 28px; } }
 @media (max-width: 560px) { .header__bar { padding: 0 10px 0 22px; } }
+
+/* версия youtube, 11.12: в окне покупки росток вместо подарка; на шаге «Место за вами» он вырастает: стебель с листом, потом второй лист */
+.dlg__sprout path { transform-box: view-box; }
+.dlg__stem { transform-origin: 12px 21.6px; }
+.dlg__leaf { transform-origin: 13.6px 10px; }
+@keyframes sprout-grow { from { transform: scale(0); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: no-preference) {
+  .dlg:has([data-step="done"]:not([hidden])) .dlg__stem { animation: sprout-grow .5s var(--ease-out) both; }
+  .dlg:has([data-step="done"]:not([hidden])) .dlg__leaf { animation: sprout-grow .45s var(--ease-out) .3s both; }
+}
