@@ -107,9 +107,9 @@
       var v = p[billing];
       card.querySelector('[data-price]').textContent = money(v);
       card.querySelector('[data-per]').textContent = billing === 'year' ? '/год' : '/мес';
-      card.querySelector('[data-note]').textContent = billing === 'year'
-        ? 'Выходит ' + money(p.year / 12) + ' в месяц, оплата раз в год.'
-        : 'Оплата каждый месяц. Отменить можно в любой момент.';
+      // за год: зачёркнутая помесячная цена и рядом то, что выходит в месяц; помесячно строка пустая
+      var strike = '<s><span class="vh">Помесячно </span>' + money(p.month) + '</s> <b>' + money(p.year / 12) + '</b> в месяц';
+      card.querySelector('[data-note]').innerHTML = billing === 'year' ? strike : '';
       card.querySelector('[data-buy]').textContent = 'Купить за ' + money(v);
       var short = card.querySelector('[data-note-short]');
       // цена на человека в месяц, если тарифом пользуются все, на кого он рассчитан (Семья: пятеро)
@@ -117,8 +117,7 @@
       var each = people ? money((billing === 'year' ? p.year / 12 : p.month) / people) : '';
       var eachEl = card.querySelector('[data-each]');
       if (eachEl) eachEl.textContent = each;
-      if (short) short.textContent = people ? 'Впятером по ' + each + ' в месяц'
-        : billing === 'year' ? 'Это ' + money(p.year / 12) + ' в месяц' : 'Отмена в любой момент';
+      if (short) short.innerHTML = billing === 'year' ? strike : '';
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-billing]'), function (btn) {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-billing') === billing ? 'true' : 'false');
@@ -160,6 +159,15 @@
       track('billing_switch', { billing: billing });
     });
   });
+
+  /* экраны в блоке баллов: на сенсорных экранах нажатый телефон выходит вперёд (с мышью это делает наведение в CSS) */
+  if (window.matchMedia('(hover: none)').matches) {
+    Array.prototype.forEach.call(document.querySelectorAll('.trio__phone'), function (ph, i, all) {
+      ph.addEventListener('click', function () {
+        Array.prototype.forEach.call(all, function (o) { o.classList.toggle('is-front', o === ph); });
+      });
+    });
+  }
 
   /* ---------- окно после кнопки покупки ---------- */
   var dlg = document.getElementById('buy-dialog');

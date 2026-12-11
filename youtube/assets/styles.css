@@ -933,8 +933,8 @@ sup a:hover { text-decoration: underline; }
   .plan__icon { grid-column: 1; grid-row: 1; width: 30px; height: 30px; }
   .plan__head .plan__name { grid-column: 2; grid-row: 1; font-size: 19px; }
   .plan__head .plan__who { grid-column: 1 / -1; grid-row: 2; }
-  .plan__each { display: none; }
-  .plan--best .plan__short { color: var(--green-ink); font-weight: 600; }
+  .plan__each { margin-top: 1px; font-size: 12px; font-weight: 600; }
+  .plan__each-tail { display: none; }
   .plan--best { margin-top: 6px; }
   .plan__badge { left: auto; right: 14px; padding: 4px 10px; font-size: 12px; }
 }
@@ -949,4 +949,35 @@ sup a:hover { text-decoration: underline; }
   .plan__head .plan__name { grid-column: 1 / -1; }
   .plan--best { margin-top: 0; }
   .plan__badge { transform: translateY(-30%); padding: 2px 8px; font-size: 11px; }
+}
+
+/* версия youtube, 11.12: текст только для экранных дикторов */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* тарифы: за год зачёркнутая помесячная цена и рядом цена в месяц */
+.plan__note s, .plan__short s { color: var(--faint); text-decoration-thickness: 1.5px; }
+.plan__note b, .plan__short b { color: var(--ink); font-weight: 700; }
+
+/* правила баллов простым списком, без номеров в синих кругах */
+.rules li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: .6em; border-radius: 999px; background: var(--ink-2); }
+.rules li { gap: 10px; }
+
+/* экраны в блоке баллов: телефон под курсором выходит на первый план */
+.trio__phone { transition: scale .3s var(--ease-out); }
+.trio__phone.is-front { z-index: 3; }
+@media (hover: hover) {
+  .trio__phone { cursor: pointer; }
+  .trio__phone:hover { z-index: 3; scale: 1.03; }
+}
+@media (prefers-reduced-motion: reduce) { .trio__phone { transition: none; } }
+
+@media (max-width: 560px) and (max-height: 700px) {
+  .plan__each { display: none; }
+}
+@media (min-width: 961px) {
+  .plan__note { font-size: 16px; }
+}
+@media (max-width: 760px) {
+  .plan__short, .plan__each { line-height: 1.25; }
+  .plan__each { margin-top: 0; }
 }
