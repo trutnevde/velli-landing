@@ -982,3 +982,12 @@ sup a:hover { text-decoration: underline; }
   .plan__short, .plan__each { line-height: 1.25; }
   .plan__each { margin-top: 0; }
 }
+
+/* версия youtube, 11.12: блок наград по центру, как «Для кого»: текст сверху, плитки под ним */
+.rewards { grid-template-columns: 1fr; justify-items: center; }
+.rewards__copy { align-items: center; max-width: 960px; text-align: center; }
+.rewards__copy .lead { max-width: 640px; text-wrap: balance; }
+.rewards .tiles { width: 100%; }
+@media (min-width: 961px) {
+  .rewards { gap: clamp(18px, 2.6vw, 34px); }
+}
