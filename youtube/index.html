@@ -205,9 +205,12 @@
 
     <div class="plans" data-reveal>
       <article class="plan" data-plan="personal">
-        <div>
-          <h3 class="plan__name">Личный</h3>
-          <p class="plan__who">Для одного человека</p>
+        <div class="plan__head">
+          <span class="plan__icon plan__icon--solo" aria-hidden="true"><img src="assets/media/plan-solo.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></span>
+          <div>
+            <h3 class="plan__name">Личный</h3>
+            <p class="plan__who">Для одного человека</p>
+          </div>
         </div>
         <div>
           <p class="plan__price"><b data-price>3 990 ₽</b><span data-per>/год</span></p>
@@ -225,9 +228,12 @@
       </article>
 
       <article class="plan" data-plan="duo">
-        <div>
-          <h3 class="plan__name">Пара</h3>
-          <p class="plan__who">Пара, соседи или друзья</p>
+        <div class="plan__head">
+          <span class="plan__icon plan__icon--couple" aria-hidden="true"><img src="assets/media/plan-couple.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></span>
+          <div>
+            <h3 class="plan__name">Пара</h3>
+            <p class="plan__who">Пара, соседи или друзья</p>
+          </div>
         </div>
         <div>
           <p class="plan__price"><b data-price>5 490 ₽</b><span data-per>/год</span></p>
@@ -244,15 +250,20 @@
         <button class="btn btn--primary btn--block" type="button" data-buy="duo">Купить за 5 490 ₽</button>
       </article>
 
-      <article class="plan" data-plan="family">
-        <div>
-          <h3 class="plan__name">Семья</h3>
-          <p class="plan__who">До 5 человек</p>
+      <article class="plan plan--best" data-plan="family" data-people="5">
+        <div class="plan__head">
+          <span class="plan__badge">Выгоднее всего</span>
+          <span class="plan__icon plan__icon--family" aria-hidden="true"><img src="assets/media/plan-family.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></span>
+          <div>
+            <h3 class="plan__name">Семья</h3>
+            <p class="plan__who">До 5 человек</p>
+          </div>
         </div>
         <div>
           <p class="plan__price"><b data-price>6 990 ₽</b><span data-per>/год</span></p>
           <span class="plan__note" data-note>Выходит 583 ₽ в месяц, оплата раз в год.</span>
-          <span class="plan__short" data-note-short>Это 583 ₽ в месяц</span>
+          <span class="plan__short" data-note-short>Впятером по 117 ₽ в месяц</span>
+          <span class="plan__each">Впятером по <b data-each>117 ₽</b> в месяц на каждого</span>
         </div>
         <details class="incl" open><summary>Что входит<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <ul class="feats">

@@ -112,7 +112,13 @@
         : 'Оплата каждый месяц. Отменить можно в любой момент.';
       card.querySelector('[data-buy]').textContent = 'Купить за ' + money(v);
       var short = card.querySelector('[data-note-short]');
-      if (short) short.textContent = billing === 'year' ? 'Это ' + money(p.year / 12) + ' в месяц' : 'Отмена в любой момент';
+      // цена на человека в месяц, если тарифом пользуются все, на кого он рассчитан (Семья: пятеро)
+      var people = Number(card.getAttribute('data-people'));
+      var each = people ? money((billing === 'year' ? p.year / 12 : p.month) / people) : '';
+      var eachEl = card.querySelector('[data-each]');
+      if (eachEl) eachEl.textContent = each;
+      if (short) short.textContent = people ? 'Впятером по ' + each + ' в месяц'
+        : billing === 'year' ? 'Это ' + money(p.year / 12) + ' в месяц' : 'Отмена в любой момент';
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-billing]'), function (btn) {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-billing') === billing ? 'true' : 'false');
@@ -146,7 +152,7 @@
       // новая цена проявляется снизу, чтобы было видно, что она поменялась
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         Array.prototype.forEach.call(document.querySelectorAll('.plan'), function (card, i) {
-          Array.prototype.forEach.call(card.querySelectorAll('.plan__price, .plan__note, .plan__short'), function (el) {
+          Array.prototype.forEach.call(card.querySelectorAll('.plan__price, .plan__note, .plan__short, .plan__each'), function (el) {
             if (el.animate) el.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: i * 40, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
           });
         });
