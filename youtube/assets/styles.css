@@ -958,10 +958,10 @@ sup a:hover { text-decoration: underline; }
 .plan__note s, .plan__short s { color: var(--faint); text-decoration-thickness: 1.5px; }
 .plan__note b, .plan__short b { color: var(--ink); font-weight: 700; }
 
-/* правила баллов списком: у каждого пункта синий шарик в белом ободке */
+/* правила баллов списком: у каждого пункта синий шарик без ободка и тени */
 .panel .rules { gap: 12px; margin: 2px 0 8px; }
 .panel .rules li { display: flex; align-items: flex-start; gap: 14px; font-weight: 500; color: var(--ink); text-wrap: pretty; }
-.panel .rules li::before { content: ""; flex: none; width: 10px; height: 10px; margin: .42em 0 0 3px; border-radius: 999px; background: var(--blue); box-shadow: 0 0 0 3px var(--card), 0 2px 6px 3px rgba(35, 102, 196, .18); }
+.panel .rules li::before { content: ""; flex: none; width: 9px; height: 9px; margin: .5em 0 0 2px; border-radius: 999px; background: var(--blue); }
 
 /* экраны в блоке баллов: телефон под курсором выходит на первый план */
 .trio__phone { transition: scale .3s var(--ease-out); }
