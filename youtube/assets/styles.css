@@ -982,3 +982,17 @@ sup a:hover { text-decoration: underline; }
   .plan__short, .plan__each { line-height: 1.25; }
   .plan__each { margin-top: 0; }
 }
+
+/* версия youtube, 11.12: логотип — синий росток без подложки, под ним Belvi шрифтом Outfit (OFL, только латиница) */
+@font-face { font-family: "Outfit"; font-style: normal; font-weight: 600; font-display: block; src: url("fonts/outfit-latin-600.woff2") format("woff2"); }
+.logo { flex-direction: column; gap: 1px; justify-self: start; }
+.logo__mark { width: 26px; height: 26px; border-radius: 0; background: none; color: var(--blue); }
+.logo__mark svg { width: 26px; height: 26px; }
+.logo__name { font-family: "Outfit", var(--font); font-size: 15px; font-weight: 600; line-height: 1; letter-spacing: -.01em; color: var(--ink); }
+.footer .logo { gap: 2px; }
+.footer .logo__mark, .footer .logo__mark svg { width: 32px; height: 32px; }
+.footer .logo__name { font-size: 18px; }
+@media (max-width: 760px) {
+  .logo__mark, .logo__mark svg { width: 24px; height: 24px; }
+  .logo__name { font-size: 14px; }
+}
