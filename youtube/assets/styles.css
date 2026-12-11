@@ -958,9 +958,10 @@ sup a:hover { text-decoration: underline; }
 .plan__note s, .plan__short s { color: var(--faint); text-decoration-thickness: 1.5px; }
 .plan__note b, .plan__short b { color: var(--ink); font-weight: 700; }
 
-/* правила баллов простым списком, без номеров в синих кругах */
-.rules li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: .6em; border-radius: 999px; background: var(--ink-2); }
-.rules li { gap: 10px; }
+/* правила баллов простым списком без номеров: строки обычного веса, между ними тонкие линии */
+.panel .rules { gap: 0; margin: 0 0 4px; }
+.panel .rules li { display: block; padding: 9px 0; border-top: 1px solid rgba(23, 32, 54, .12); font-weight: 500; color: var(--ink); text-wrap: pretty; }
+.panel .rules li:last-child { border-bottom: 1px solid rgba(23, 32, 54, .12); }
 
 /* экраны в блоке баллов: телефон под курсором выходит на первый план */
 .trio__phone { transition: scale .3s var(--ease-out); }
