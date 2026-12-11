@@ -997,9 +997,12 @@ sup a:hover { text-decoration: underline; }
   .logo__name { font-size: 14px; }
 }
 
-/* версия youtube, 11.12: шапка уже на ПК, логотип и «Начать» стоят ближе к меню в центре */
+/* версия youtube, 11.12: шапка во всю ширину, а логотип и «Начать» на ПК стоят рядом с меню в центре */
 .header__bar { padding: 0 22px 0 36px; }
-@media (min-width: 961px) { .header__bar { max-width: 900px; margin-inline: auto; padding: 0 14px 0 30px; } }
+@media (min-width: 961px) {
+  .header__bar .logo { justify-self: end; margin-right: clamp(24px, 6vw, 96px); }
+  .header__bar .header__cta { justify-self: start; margin-left: clamp(24px, 6vw, 96px); }
+}
 @media (max-width: 960px) { .header__bar { padding: 0 14px 0 28px; } }
 @media (max-width: 560px) { .header__bar { padding: 0 10px 0 22px; } }
 
