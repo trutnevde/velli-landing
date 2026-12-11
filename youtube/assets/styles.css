@@ -1016,3 +1016,13 @@ sup a:hover { text-decoration: underline; }
   .dlg:has([data-step="done"]:not([hidden])) .dlg__stem { animation: sprout-grow .5s var(--ease-out) both; }
   .dlg:has([data-step="done"]:not([hidden])) .dlg__leaf { animation: sprout-grow .45s var(--ease-out) .3s both; }
 }
+
+/* версия youtube, 11.12: фон страницы белый вместо серого. Там, где серый фон служил подложкой, теперь светло-серая заливка,
+   а белые карточки отделены тонкой обводкой и короткой тенью (переменной --shadow в файле нет, поэтому тени у них раньше не было) */
+:root { --bg: #FFFFFF; --soft: #F2F4F7; --edge: 0 0 0 1px rgba(23, 32, 54, .09), 0 3px 10px rgba(23, 32, 54, .06); }
+.nav a:hover, .header__burger, .tab:hover { background: var(--soft); }
+.tab.is-active, .person, .qa, .play-link__icon { box-shadow: var(--edge); }
+@media (max-width: 760px) { .tab { background: var(--soft); } .tab.is-active { background: var(--card); } }
+/* на белом фоне белая рамка телефона с записью шага пропадала: снаружи у неё тонкая серая линия и короткая тень */
+.phoneshot { box-shadow: 0 0 0 8px var(--card), 0 0 0 9px rgba(23, 32, 54, .10), 0 10px 26px rgba(23, 32, 54, .10); }
+@media (max-width: 960px) { .phoneshot { box-shadow: 0 0 0 6px var(--card), 0 0 0 7px rgba(23, 32, 54, .10), 0 8px 22px rgba(23, 32, 54, .10); } }
