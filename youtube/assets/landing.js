@@ -110,7 +110,7 @@
       // за год: зачёркнутая помесячная цена и рядом то, что выходит в месяц; помесячно строка пустая
       var strike = '<s><span class="vh">Помесячно </span>' + money(p.month) + '</s> <b>' + money(p.year / 12) + '</b> в месяц';
       card.querySelector('[data-note]').innerHTML = billing === 'year' ? strike : '';
-      card.querySelector('[data-buy]').textContent = 'Купить за ' + money(v);
+      card.querySelector('[data-buy]').textContent = 'Начать пользоваться';
       var short = card.querySelector('[data-note-short]');
       // цена на человека в месяц, если тарифом пользуются все, на кого он рассчитан (Семья: пятеро)
       var people = Number(card.getAttribute('data-people'));
