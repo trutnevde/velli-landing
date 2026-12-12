@@ -1033,3 +1033,37 @@ sup a:hover { text-decoration: underline; }
   .header__bar .logo { justify-self: start; margin: 0 0 0 max(12px, calc(44% - 110px)); }
   .header__bar .header__cta { justify-self: end; margin: 0 max(12px, calc(44% - 110px)) 0 0; }
 }
+
+/* 12.12: на телефоне и планшете всё по центру, страница листается только вниз */
+@media (max-width: 960px) {
+  .people__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .hero__copy, .how__head, .panel__copy, .rewards__copy, .pricing__head { align-items: center; text-align: center; }
+  .hero__actions { justify-content: center; }
+  .how__desc { text-align: center; }
+  .panel .rules li { display: block; text-align: center; text-wrap: balance; }
+  .panel .rules li::before { display: inline-block; margin: 0 10px 0 0; vertical-align: .1em; }
+  .stakes__list li { align-items: center; text-align: center; }
+}
+@media (max-width: 560px) {
+  .people__list { grid-template-columns: 1fr; gap: 8px; }
+  .people__list .person { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 14px 10px; text-align: center; }
+  .people__list .person__art { grid-row: auto; width: 84px; max-width: none; margin: 0; }
+  .people__list .person h3, .people__list .person p { align-self: auto; }
+  .people__list .person h3 { font-size: 17px; }
+  .people__list .person p { font-size: 13.5px; line-height: 1.4; text-wrap: balance; }
+  .section--dark .stat { flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+  .section--dark .stat__num { min-width: 0; }
+}
+@media (max-width: 560px) and (max-height: 700px) {
+  .people__list .person__art { width: 64px; }
+  .people__list .person { padding: 6px 12px 8px; }
+}
+/* подвал на телефоне и планшете тоже по центру */
+@media (max-width: 960px) {
+  .footer__row { flex-direction: column; justify-content: center; text-align: center; }
+  .footer__nav { justify-content: center; }
+  .srcs { text-align: center; }
+  .sources { margin-inline: auto; text-align: center; }
+  .sources li { display: block; }
+  .sources li::before { display: inline; margin-right: 6px; }
+}
