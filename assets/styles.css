@@ -906,3 +906,10 @@ sup a:hover { text-decoration: underline; }
   .footer .logo__mark, .footer .logo__mark svg { width: 22px; height: 22px; }
   .footer .logo__name { font-size: 13px; }
 }
+
+/* 12.12: логотип и кнопка в шапке на одинаковом расстоянии от своих краёв */
+@media (min-width: 961px) {
+  .header__bar { padding-left: 22px; padding-right: 22px; }
+  .header__bar .logo { justify-self: start; margin: 0 0 0 max(12px, calc(44% - 110px)); }
+  .header__bar .header__cta { justify-self: end; margin: 0 max(12px, calc(44% - 110px)) 0 0; }
+}
