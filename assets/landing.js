@@ -105,10 +105,11 @@
       var p = PLANS[card.getAttribute('data-plan')];
       if (!p) return;
       var v = p[billing];
-      card.querySelector('[data-price]').textContent = money(v);
-      card.querySelector('[data-per]').textContent = billing === 'year' ? '/year' : '/month';
+      // за год крупно цена в месяц, под ней зачёркнутая помесячная и сумма за год мелко
+      card.querySelector('[data-price]').textContent = money(billing === 'year' ? p.year / 12 : p.month);
+      card.querySelector('[data-per]').textContent = '/month';
       // за год: зачёркнутая помесячная цена и рядом то, что выходит в месяц; помесячно строка пустая
-      var strike = '<s><span class="vh">Monthly </span>' + money(p.month) + '</s> <b>' + money(p.year / 12) + '</b> a month';
+      var strike = '<s><span class="vh">Monthly </span>' + money(p.month) + '</s> <b>' + money(p.year) + '</b> a year';
       card.querySelector('[data-note]').innerHTML = billing === 'year' ? strike : '';
       card.querySelector('[data-buy]').textContent = 'Start using';
       var short = card.querySelector('[data-note-short]');
