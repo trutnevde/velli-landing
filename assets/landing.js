@@ -107,12 +107,16 @@
       var v = p[billing];
       card.querySelector('[data-price]').textContent = money(v);
       card.querySelector('[data-per]').textContent = billing === 'year' ? '/year' : '/month';
-      card.querySelector('[data-note]').textContent = billing === 'year'
-        ? 'Works out to ' + money(p.year / 12) + ' a month, billed once a year.'
-        : 'Billed every month. Cancel any time.';
+      // за год: зачёркнутая помесячная цена и рядом то, что выходит в месяц; помесячно строка пустая
+      var strike = '<s><span class="vh">Monthly </span>' + money(p.month) + '</s> <b>' + money(p.year / 12) + '</b> a month';
+      card.querySelector('[data-note]').innerHTML = billing === 'year' ? strike : '';
       card.querySelector('[data-buy]').textContent = 'Buy for ' + money(v);
       var short = card.querySelector('[data-note-short]');
-      if (short) short.textContent = billing === 'year' ? 'That’s ' + money(p.year / 12) + ' a month' : 'Cancel any time';
+      // цена на человека в месяц, если тарифом пользуются все, на кого он рассчитан (Family: пятеро)
+      var people = Number(card.getAttribute('data-people'));
+      var eachEl = card.querySelector('[data-each]');
+      if (eachEl && people) eachEl.textContent = money((billing === 'year' ? p.year / 12 : p.month) / people);
+      if (short) short.innerHTML = billing === 'year' ? strike : '';
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-billing]'), function (btn) {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-billing') === billing ? 'true' : 'false');
@@ -146,7 +150,7 @@
       // новая цена проявляется снизу, чтобы было видно, что она поменялась
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         Array.prototype.forEach.call(document.querySelectorAll('.plan'), function (card, i) {
-          Array.prototype.forEach.call(card.querySelectorAll('.plan__price, .plan__note, .plan__short'), function (el) {
+          Array.prototype.forEach.call(card.querySelectorAll('.plan__price, .plan__note, .plan__short, .plan__each'), function (el) {
             if (el.animate) el.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: i * 40, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
           });
         });
@@ -154,6 +158,15 @@
       track('billing_switch', { billing: billing });
     });
   });
+
+  /* экраны в блоке баллов: на сенсорных экранах нажатый телефон выходит вперёд (с мышью это делает наведение в CSS) */
+  if (window.matchMedia('(hover: none)').matches) {
+    Array.prototype.forEach.call(document.querySelectorAll('.trio__phone'), function (ph, i, all) {
+      ph.addEventListener('click', function () {
+        Array.prototype.forEach.call(all, function (o) { o.classList.toggle('is-front', o === ph); });
+      });
+    });
+  }
 
   /* ---------- окно после кнопки покупки ---------- */
   var dlg = document.getElementById('buy-dialog');
