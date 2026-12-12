@@ -109,7 +109,7 @@
       card.querySelector('[data-price]').textContent = money(billing === 'year' ? p.year / 12 : p.month);
       card.querySelector('[data-per]').textContent = '/month';
       // за год: зачёркнутая помесячная цена и рядом то, что выходит в месяц; помесячно строка пустая
-      var strike = '<s><span class="vh">Monthly </span>' + money(p.month) + '</s> <b>' + money(p.year) + '</b> a year';
+      var strike = '<s><span class="vh">Monthly for a year </span>' + money(p.month * 12) + '</s> <b>' + money(p.year) + '</b> a year';
       card.querySelector('[data-note]').innerHTML = billing === 'year' ? strike : '';
       card.querySelector('[data-buy]').textContent = 'Start using';
       var short = card.querySelector('[data-note-short]');
