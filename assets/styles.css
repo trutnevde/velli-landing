@@ -917,3 +917,26 @@ sup a:hover { text-decoration: underline; }
 /* 12.12: строка под ценой теперь в одну строку (зачёркнутая цена), а помесячно она пустая: место под неё не держим */
 .plan__note { min-height: 0; }
 .plan__note:empty, .plan__short:empty { display: none; }
+
+/* 12.12: мобильная версия проще, как на youtube-версии. ПК не трогаем */
+@media (max-width: 960px) {
+  /* первый экран: телефон в белой рамке без наклона, одна синяя фигура, две карточки по бокам, без петли */
+  .hero__phone { padding: 6px; border-radius: 30px; background: var(--card); rotate: 0deg; box-shadow: var(--shadow-lg); }
+  .hero__video { border-radius: 24px; }
+  .shape--b, .hcard--areas, .hero__loop { display: none; }
+  .hcard--points { left: 0; top: 12%; width: min(36%, 200px); rotate: 0deg; }
+  .hcard--tile { right: 0; top: auto; bottom: 14%; width: min(28%, 160px); rotate: 0deg; }
+  /* дуга под заголовком и подзаголовок шагов не нужны */
+  .doodle--swoosh, .how__lead { display: none; }
+  /* экраны в блоке баллов без наклона */
+  .trio__phone--l, .trio__phone--r { rotate: 0deg; }
+  /* награды: три плитки в ряд без наклона и нахлёста, без иллюстрации */
+  .deco--cheer { display: none; }
+  .tiles { gap: 10px; padding-block: 8px; }
+  .tile, .tile--l, .tile--c, .tile--r { flex: 0 1 210px; width: auto; min-width: 0; margin: 0; transform: none; }
+  .tiles .tile.rv { transform: translate3d(0, 20px, 0); }
+  .tiles .tile.rv.in { transform: none; }
+}
+@media (max-width: 560px) {
+  .hero__who { display: none; }
+}
