@@ -913,3 +913,7 @@ sup a:hover { text-decoration: underline; }
   .header__bar .logo { justify-self: start; margin: 0 0 0 max(12px, calc(44% - 110px)); }
   .header__bar .header__cta { justify-self: end; margin: 0 max(12px, calc(44% - 110px)) 0 0; }
 }
+
+/* 12.12: строка под ценой теперь в одну строку (зачёркнутая цена), а помесячно она пустая: место под неё не держим */
+.plan__note { min-height: 0; }
+.plan__note:empty, .plan__short:empty { display: none; }
